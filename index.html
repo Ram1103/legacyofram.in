@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en" data-world="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050506" id="meta-theme" />
+    <title>RAM — Ramachandran A.</title>
+    <meta
+      name="description"
+      content="Ramachandran A. — Born 11 March 2002, Chennai. SDE at Gen Digital Inc, GDG Chennai organizer, UI designer, product teardown nerd, coffee & badminton enthusiast."
+    />
+    <link rel="canonical" href="https://legacyofram.in/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://legacyofram.in/" />
+    <meta property="og:title" content="RAM — Ramachandran A." />
+    <meta
+      property="og:description"
+      content="An interactive zero-scroll story portfolio — SDE at Gen Digital Inc, GDG Chennai Lead Organizer, designer, developer."
+    />
+    <meta property="og:image" content="https://legacyofram.in/assets/ram_prof.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RAM — Ramachandran A." />
+    <meta
+      name="twitter:description"
+      content="An interactive zero-scroll story portfolio — SDE at Gen Digital Inc, GDG Chennai Lead Organizer."
+    />
+    <meta name="twitter:image" content="https://legacyofram.in/assets/ram_prof.jpg" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-beat="0">
+    <!-- Hyperspace Light-Year Canvas (active on dark beats) -->
+    <canvas id="lightyear-canvas" aria-hidden="true"></canvas>
+    <!-- Subtle film grain -->
+    <div class="grain" aria-hidden="true"></div>
+    <!-- Expanding Radial Light Flood from the Dim Lamp -->
+    <div class="lamp-flood" id="lamp-flood" aria-hidden="true"></div>
+    <!-- Screen-reader announcements -->
+    <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Whisper-minimal floating corner controls (no nav bar, no footer) -->
+    <button
+      type="button"
+      class="corner-btn corner-back"
+      id="back-btn"
+      aria-label="Go to previous slide"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <div class="corner-right">
+      <button
+        type="button"
+        class="corner-btn is-on"
+        id="sound-btn"
+        aria-label="Toggle sound"
+        aria-pressed="true"
+        title="Sound"
+      >
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+
+    <!-- ==================================================================
+         ZERO-SCROLL STORY STAGE (100dvh × 100vw)
+         ================================================================== -->
+    <main class="story" id="story">
+      <!-- BEAT 0: hi i am RAM (Obsidian Black) -->
+      <section class="beat b-intro" id="beat-0" data-beat="0" data-world="dark" aria-labelledby="h-b0">
+        <h1 id="h-b0" tabindex="-1" class="ram-lockup">
+          <span class="hi-italic">hi, i am</span>
+          <span class="ram-chrome">RAM</span>
+        </h1>
+        <span class="tap-cue">Tap anywhere to know about me</span>
+      </section>
+
+      <!-- BEAT 1: Light year effect (Hyperspace burst) -->
+      <section class="beat b-lightyear" id="beat-1" data-beat="1" data-world="dark" aria-labelledby="h-b1" hidden>
+        <h2 id="h-b1" tabindex="-1" class="sr-only">Traveling through light years</h2>
+        <span class="ly-whisper" aria-hidden="true">2026 → 2002</span>
+      </section>
+
+      <!-- BEAT 2: 11th of March 2002 -->
+      <section class="beat b-origin" id="beat-2" data-beat="2" data-world="dark" aria-labelledby="h-b2" hidden>
+        <div class="editorial-center">
+          <span class="eyebrow">01 · ORIGIN</span>
+          <h2 id="h-b2" tabindex="-1" class="display-dark">
+            It all starts on<br />
+            <em class="serif-silver">11th of March, 2002.</em>
+          </h2>
+        </div>
+        <span class="tap-cue">tap to continue</span>
+      </section>
+
+      <!-- BEAT 3: Dw not going to give the full history -->
+      <section class="beat b-dw" id="beat-3" data-beat="3" data-world="dark" aria-labelledby="h-b3" hidden>
+        <div class="editorial-center">
+          <span class="eyebrow">02 · QUICK VERSION</span>
+          <h2 id="h-b3" tabindex="-1" class="display-dark">
+            Don’t worry, not the full history —<br />
+            <em class="serif-silver">just a little about myself.</em>
+          </h2>
+        </div>
+        <span class="tap-cue">tap to continue</span>
+      </section>
+
+      <!-- BEAT 4: about me + rounded top portrait card -->
+      <section class="beat b-about" id="beat-4" data-beat="4" data-world="dark" aria-labelledby="h-b4" hidden>
+        <div class="about-frame">
+          <figure class="top-pic-card">
+            <img
+              src="./assets/ram_prof.jpg"
+              alt="Ramachandran A."
+              width="480"
+              height="480"
+            />
+          </figure>
+
+          <div class="about-body">
+            <span class="eyebrow">03 · ABOUT ME</span>
+            <h2 id="h-b4" tabindex="-1" class="about-heading">
+              Ramachandran A. <em class="serif-silver">in Chennai.</em>
+            </h2>
+            <p class="about-copy">
+              SDE at Gen Digital by day — loving strong coffee, books, exploring new places,
+              riding my bike, and falling deeper in love with designing and developing products.
+            </p>
+            <div class="about-tags" aria-hidden="true">
+              <span>Chennai</span>
+              <span>Coffee</span>
+              <span>Books</span>
+              <span>Bike Rides</span>
+              <span>Design &amp; Dev</span>
+            </div>
+          </div>
+        </div>
+        <span class="tap-cue">tap to continue</span>
+      </section>
+
+      <!-- BEAT 5: Community + Interactive Dim Lamp (Tap lamp -> floods pure white!) -->
+      <section class="beat b-lamp" id="beat-5" data-beat="5" data-world="dark" aria-labelledby="h-b5" hidden>
+        <button
+          type="button"
+          class="dim-lamp"
+          id="dim-lamp-btn"
+          aria-label="Tap the dim lamp to brighten and light up the page"
+        >
+          <span class="lamp-cord" aria-hidden="true"></span>
+          <span class="lamp-shade" aria-hidden="true"></span>
+          <span class="lamp-bulb" aria-hidden="true"></span>
+          <span class="lamp-cone" aria-hidden="true"></span>
+          <span class="lamp-hint">tap lamp</span>
+        </button>
+
+        <div class="lamp-story">
+          <span class="eyebrow">04 · THE LIGHTHOUSE</span>
+          <h2 id="h-b5" tabindex="-1" class="lighthouse-title">
+            Found a community that didn’t just help me grow —
+            it shaped who I am today.
+          </h2>
+          <p class="lighthouse-sub">
+            Basically like a <em class="glow-word">lighthouse</em>, knowing that I always have my people.
+          </p>
+          <p class="lamp-meta">GDG CHENNAI · BUILDERS · FRIENDS</p>
+        </div>
+
+        <span class="tap-cue">tap the dim lamp to brighten</span>
+      </section>
+
+      <!-- BEAT 6: Pure White — Mentors Intro -->
+      <section class="beat b-mentors-intro" id="beat-6" data-beat="6" data-world="light" aria-labelledby="h-b6" hidden>
+        <div class="editorial-center editorial-left-lg">
+          <span class="eyebrow eyebrow--light">05 · MENTORS</span>
+          <h2 id="h-b6" tabindex="-1" class="display-light">
+            It also helped me find my <em class="serif-red">mentors</em> —
+            people who didn’t just shape me, but taught me how to keep
+            <em class="serif-red">pushing myself.</em>
+          </h2>
+        </div>
+        <span class="tap-cue tap-cue--light">tap to continue</span>
+      </section>
+
+      <!-- BEAT 7: Stacked Wallet Mentor Cards + Full-Bleed Expand -->
+      <section class="beat b-mentors-stack" id="beat-7" data-beat="7" data-world="light" aria-labelledby="h-b7" hidden>
+        <div class="mentors-wrap">
+          <div class="mentors-header">
+            <span class="eyebrow eyebrow--light">05 · THE PEOPLE</span>
+            <h2 id="h-b7" tabindex="-1" class="light-heading">
+              Tap a card to <em class="serif-red">meet them.</em>
+            </h2>
+          </div>
+
+          <div class="wallet-stack" id="wallet-stack" role="list" aria-label="Mentors">
+            <button type="button" class="w-card w-card--0" data-mentor="0">
+              <span class="wc-index">01 · COMMUNITY</span>
+              <span class="wc-name">Community Mentor</span>
+              <span class="wc-role">GDG Chennai · Leadership &amp; Vision</span>
+              <span class="wc-open" aria-hidden="true">open card ↗</span>
+            </button>
+
+            <button type="button" class="w-card w-card--1" data-mentor="1">
+              <span class="wc-index">02 · ENGINEERING</span>
+              <span class="wc-name">Engineering Mentor</span>
+              <span class="wc-role">Gen Digital · Systems &amp; Craft</span>
+              <span class="wc-open" aria-hidden="true">open card ↗</span>
+            </button>
+
+            <button type="button" class="w-card w-card--2" data-mentor="2">
+              <span class="wc-index">03 · PRODUCT &amp; DESIGN</span>
+              <span class="wc-name">Design &amp; Product Mentor</span>
+              <span class="wc-role">Product Thinking · Pushing Boundaries</span>
+              <span class="wc-open" aria-hidden="true">open card ↗</span>
+            </button>
+          </div>
+
+          <button type="button" class="tap-cue tap-cue--light tap-cue-btn" id="mentors-next-btn">
+            tap to continue →
+          </button>
+        </div>
+
+        <!-- Expanded Mentor Detail Sheet -->
+        <div class="mentor-detail" id="mentor-detail" hidden aria-modal="true" role="dialog" aria-labelledby="md-name">
+          <div class="md-sheet" id="md-sheet">
+            <div class="md-pic-area">
+              <button type="button" class="md-close" id="md-close" aria-label="Back to mentor cards">← Back</button>
+              <span class="md-pic-monogram" id="md-monogram">M1</span>
+              <span class="md-pic-hint">mentor photo slot</span>
+            </div>
+
+            <div class="md-body">
+              <span class="md-role" id="md-role">GDG CHENNAI</span>
+              <h3 class="md-name" id="md-name">Community Mentor</h3>
+              <p class="md-text" id="md-text">
+                Showed me how great communities are built on generosity, consistency, and showing up for people.
+              </p>
+              <div class="md-actions">
+                <a
+                  id="md-linkedin"
+                  href="https://www.linkedin.com/in/a-ramachandran/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="md-li-btn"
+                >
+                  LinkedIn ↗
+                </a>
+                <button type="button" class="md-cont-btn" id="md-done-btn">
+                  back to cards
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BEAT 8: Horizontal Fanned Cards — "life has given me opportunities..." -->
+      <section class="beat b-work" id="beat-8" data-beat="8" data-world="light" aria-labelledby="h-b8" hidden>
+        <div class="work-wrap">
+          <div class="work-header">
+            <span class="eyebrow eyebrow--light">06 · OPPORTUNITIES &amp; EXPERIMENTS</span>
+            <h2 id="h-b8" tabindex="-1" class="light-heading light-heading--left">
+              Life gave me room to get good at a few things and experiment a lot —
+              <em class="serif-red">here’s what I’ve done.</em>
+            </h2>
+          </div>
+
+          <div class="fan-stage">
+            <div class="fan-deck" id="fan-deck" aria-label="Things Ram has done">
+              <button type="button" class="f-card f-card--0" data-work="0">
+                <span class="fc-top"><span>01 / 04</span><span>ENGINEERING</span></span>
+                <div class="fc-mid">
+                  <h3>Gen Digital Inc</h3>
+                  <p>Software Development Engineer building consumer cyber-safety products where protection feels invisible.</p>
+                </div>
+                <span class="fc-foot">SDE · Security · Scale</span>
+              </button>
+
+              <button type="button" class="f-card f-card--1" data-work="1">
+                <span class="fc-top"><span>02 / 04</span><span>COMMUNITY</span></span>
+                <div class="fc-mid">
+                  <h3>GDG Chennai</h3>
+                  <p>Lead Organizer steering DevFest Chennai, Google I/O Extended, and hands-on Build with AI workshops.</p>
+                </div>
+                <span class="fc-foot">DevFest · I/O · Build with AI</span>
+              </button>
+
+              <button type="button" class="f-card f-card--2" data-work="2">
+                <span class="fc-top"><span>03 / 04</span><span>PRODUCT &amp; DESIGN</span></span>
+                <div class="fc-mid">
+                  <h3>Product Teardowns</h3>
+                  <p>Taking apps apart layer by layer to understand how different minds solve the exact same problem.</p>
+                </div>
+                <span class="fc-foot">UI Craft · Mental Models</span>
+              </button>
+
+              <button type="button" class="f-card f-card--3" data-work="3">
+                <span class="fc-top"><span>04 / 04</span><span>STAGES &amp; LABS</span></span>
+                <div class="fc-mid">
+                  <h3>Conferences &amp; AI</h3>
+                  <p>Speaking and moderating across Web3, tech, and product design conferences while prototyping agentic AI.</p>
+                </div>
+                <span class="fc-foot">Speaker · AI Dreamer · Builder</span>
+              </button>
+            </div>
+
+            <div class="fan-controls">
+              <button type="button" class="fan-arrow" id="fan-prev" aria-label="Previous card">←</button>
+              <span class="fan-indicator" id="fan-indicator">01 / 04 · tap card to cycle</span>
+              <button type="button" class="fan-arrow" id="fan-next" aria-label="Next card">→</button>
+            </div>
+          </div>
+
+          <button type="button" class="tap-cue tap-cue--light tap-cue-btn" id="work-next-btn">
+            tap to continue →
+          </button>
+        </div>
+      </section>
+
+      <!-- BEAT 9: Interactive Coffee & Badminton Slide (Pure White!) -->
+      <section class="beat b-play" id="beat-9" data-beat="9" data-world="light" aria-labelledby="h-b9" hidden>
+        <div class="play-wrap">
+          <div class="play-head">
+            <div>
+              <span class="eyebrow eyebrow--light">07 · OFF THE CLOCK</span>
+              <h2 id="h-b9" tabindex="-1" class="light-heading light-heading--left">
+                Off screen, it’s <em class="serif-red">coffee</em> &amp; <em class="serif-red">badminton.</em>
+              </h2>
+            </div>
+
+            <!-- Mobile 2-tab switcher so both stay full-size & zero-scroll on phone -->
+            <div class="play-tabs" role="tablist" aria-label="Off-clock mini interactions">
+              <button type="button" class="play-tab is-active" data-play="0" role="tab" aria-selected="true">Coffee</button>
+              <button type="button" class="play-tab" data-play="1" role="tab" aria-selected="false">Badminton</button>
+            </div>
+          </div>
+
+          <div class="play-grid">
+            <!-- Interactive Espresso Cup -->
+            <article class="play-col is-mobile-on" data-play="0">
+              <div class="play-meta">
+                <span>01 · ESPRESSO RITUAL</span>
+                <span id="cup-stat">0%</span>
+              </div>
+
+              <div class="cup-stage">
+                <div class="cup-steam" id="cup-steam" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </div>
+                <div class="cup-body">
+                  <div class="cup-fill" id="cup-fill">
+                    <div class="cup-crema"></div>
+                  </div>
+                  <div class="cup-ear" aria-hidden="true"></div>
+                </div>
+                <div class="cup-plate" aria-hidden="true"></div>
+              </div>
+
+              <p class="play-copy" id="cup-note">
+                Tap to pour a shot — half my best ideas started next to an espresso.
+              </p>
+              <button type="button" class="play-btn" id="cup-btn">Pour shot +</button>
+            </article>
+
+            <!-- Playable Badminton Rally Mini-Game -->
+            <article class="play-col" data-play="1">
+              <div class="play-meta">
+                <span>02 · BADMINTON COURT</span>
+                <span id="rally-stat">0 · BEST 0</span>
+              </div>
+
+              <div class="court-box">
+                <canvas id="court-canvas" width="360" height="148" aria-label="Playable badminton rally mini-game"></canvas>
+                <span class="court-badge" id="court-badge" hidden>MATCH READY</span>
+              </div>
+
+              <p class="play-copy" id="rally-note">
+                Tap the court or strike to rally across the net — reach <strong>5</strong> to challenge Ram.
+              </p>
+              <button type="button" class="play-btn play-btn--accent" id="strike-btn">Strike shuttle →</button>
+            </article>
+          </div>
+
+          <button type="button" class="tap-cue tap-cue--light tap-cue-btn" id="play-next-btn">
+            continue →
+          </button>
+        </div>
+      </section>
+
+      <!-- BEAT 10: Clean Luminous Finale — Inline Sentence Composer + Connect -->
+      <section class="beat b-finale" id="beat-10" data-beat="10" data-world="light" aria-labelledby="h-b10" hidden>
+        <div class="finale-wrap">
+          <span class="eyebrow eyebrow--light">08 · YOUR MOVE</span>
+          <h2 id="h-b10" tabindex="-1" class="finale-heading">
+            The next scene has <em class="serif-red">you</em> in it.
+          </h2>
+
+          <p class="compose-light">
+            Hey Ram — let’s grab
+            <button type="button" class="slot-light" id="w-format">coffee</button>
+            and talk about
+            <button type="button" class="slot-light" id="w-topic">AI &amp; engineering</button>,
+            ideally
+            <button type="button" class="slot-light" id="w-when">this week</button>.
+          </p>
+          <p class="compose-sub">Tap the underlined words to rewrite the message.</p>
+
+          <div class="finale-ctas">
+            <a
+              id="mail-btn"
+              href="mailto:a.ramachandran.2002@gmail.com"
+              class="btn-ink"
+            >
+              Send this message ↗
+            </a>
+            <a
+              href="https://cal.com/a-ramachandran/15min"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline-ink"
+            >
+              Book 15 min ↗
+            </a>
+          </div>
+
+          <div class="finale-links">
+            <a href="https://www.linkedin.com/in/a-ramachandran/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Ram1103" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://gdg.community.dev/gdg-chennai/" target="_blank" rel="noopener noreferrer">GDG Chennai</a>
+            <a href="https://www.instagram.com/ramachandran_1103" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <button type="button" class="replay-link" id="replay-story-btn">↺ Replay from dark</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
