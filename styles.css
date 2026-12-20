@@ -140,20 +140,28 @@ html[data-world="light"] #lightyear-canvas {
   background-size: 5px 5px;
 }
 
-.lamp-flood {
+/* Soft Volumetric Lamp Bloom — NO hard circle edge, pure organic light overexposure */
+.lamp-bloom {
   position: fixed;
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  background: radial-gradient(circle at 86% 12%, #ffffff 0%, #fffbf2 48%, #ffffff 100%);
-  clip-path: circle(0% at 86% 12%);
   opacity: 0;
-  transition: clip-path 1.15s cubic-bezier(0.32, 0, 0.16, 1), opacity 0.45s ease;
+  background:
+    radial-gradient(
+      circle at var(--lx, 86%) var(--ly, 12%),
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 252, 240, 0.96) 24%,
+      rgba(255, 246, 224, 0.85) 52%,
+      rgba(255, 255, 255, 0.92) 100%
+    );
+  transition: opacity 0.28s ease;
 }
 
-.lamp-flood.is-flooding {
-  clip-path: circle(165% at 86% 12%);
-  opacity: 1;
+.lamp-bloom.is-full {
+  opacity: 1 !important;
+  background: #ffffff;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.75s ease;
 }
 
 /* ---------- Minimal Floating Corner Controls ---------- */
@@ -519,31 +527,43 @@ body[data-beat="5"] .corner-right {
 }
 
 /* ==========================================================================
-   BEAT 5 — COMMUNITY LIGHTHOUSE + INTERACTIVE DIM LAMP
+   BEAT 5 — COMMUNITY LIGHTHOUSE + TACTILE PULL-CHAIN LAMP
    ========================================================================== */
 .dim-lamp {
+  --pull: 0px;
+  --glow: 0;
   position: fixed;
   top: 0;
   right: clamp(18px, 6vw, 72px);
   z-index: 25;
-  width: 112px;
-  height: 145px;
+  width: 120px;
+  padding-bottom: 18px;
   background: transparent;
   border: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.dim-lamp.is-pulling {
+  cursor: grabbing;
 }
 
 .lamp-cord {
   width: 1.5px;
-  height: 52px;
+  height: calc(50px + var(--pull) * 0.25);
   background: rgba(255, 255, 255, 0.34);
+  transition: height 0.35s var(--spring);
+}
+
+.dim-lamp.is-pulling .lamp-cord {
+  transition: none;
 }
 
 .lamp-shade {
-  width: 58px;
+  width: 60px;
   height: 28px;
   border-radius: 30px 30px 6px 6px;
   background: linear-gradient(180deg, #323236 0%, #161618 100%);
@@ -553,64 +573,115 @@ body[data-beat="5"] .corner-right {
 }
 
 .lamp-bulb {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   margin-top: -5px;
   border-radius: 50%;
   background: #ffe8b6;
+  transform: scale(calc(1 + var(--glow) * 0.65));
   box-shadow:
-    0 0 18px 6px rgba(255, 224, 150, 0.55),
-    0 0 65px 24px rgba(255, 214, 128, 0.26);
-  transition: transform 0.35s var(--ease), box-shadow 0.4s ease, background-color 0.3s ease;
-  @media (prefers-reduced-motion: no-preference) {
-    animation: dim-flicker 3.2s ease-in-out infinite;
-  }
+    0 0 calc(20px + var(--glow) * 65px) calc(6px + var(--glow) * 28px) rgba(255, 236, 185, calc(0.55 + var(--glow) * 0.45)),
+    0 0 calc(80px + var(--glow) * 240px) calc(28px + var(--glow) * 110px) rgba(255, 230, 170, calc(0.24 + var(--glow) * 0.62));
+  transition: transform 0.35s var(--ease), box-shadow 0.35s ease, background-color 0.25s ease;
 }
 
-.dim-lamp:hover .lamp-bulb,
+.dim-lamp.is-pulling .lamp-bulb {
+  transition: none;
+}
+
 .dim-lamp.is-bright .lamp-bulb {
   background: #ffffff;
-  transform: scale(1.35);
+  transform: scale(2.2);
   box-shadow:
-    0 0 34px 14px rgba(255, 255, 255, 0.92),
-    0 0 130px 58px rgba(255, 244, 214, 0.58);
+    0 0 120px 55px rgba(255, 255, 255, 1),
+    0 0 420px 210px rgba(255, 248, 232, 0.95);
 }
 
-@keyframes dim-flicker {
-  0%, 100% { opacity: 0.72; transform: scale(0.95); }
-  50%      { opacity: 1;    transform: scale(1.08); }
-}
-
+/* Soft Volumetric Light Cone radiating downward from the bulb */
 .lamp-cone {
   position: fixed;
-  top: 72px;
-  right: clamp(-30px, 2vw, 24px);
-  width: 340px;
-  height: 520px;
+  top: 56px;
+  right: clamp(-70px, 0vw, 10px);
+  width: clamp(360px, 60vw, 760px);
+  height: clamp(540px, 90vh, 960px);
   pointer-events: none;
-  background: radial-gradient(ellipse 65% 80% at 58% 4%, rgba(255, 232, 180, 0.2), transparent 72%);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  background: radial-gradient(
+    ellipse 70% 78% at 72% 4%,
+    rgba(255, 240, 200, calc(0.2 + var(--glow) * 0.72)) 0%,
+    rgba(255, 232, 180, calc(0.08 + var(--glow) * 0.48)) 38%,
+    transparent 74%
+  );
+  transform: scale(calc(1 + var(--glow) * 0.65));
+  transform-origin: 72% 4%;
+  transition: transform 0.35s var(--ease), opacity 0.35s ease;
 }
 
-.dim-lamp:hover .lamp-cone {
-  opacity: 1;
-  transform: scale(1.12);
+.dim-lamp.is-pulling .lamp-cone {
+  transition: none;
+}
+
+.dim-lamp.is-bright .lamp-cone {
+  transform: scale(2.8);
+}
+
+/* Tactile Pull Chain hanging below the bulb */
+.pull-chain {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2px;
+  transform: translateY(var(--pull));
+  transition: transform 0.45s var(--spring);
+}
+
+.dim-lamp.is-pulling .pull-chain {
+  transition: none;
+}
+
+.chain-line {
+  width: 1.5px;
+  height: calc(36px + var(--pull) * 0.45);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 238, 198, 0.75) 0px,
+    rgba(255, 238, 198, 0.75) 3px,
+    transparent 3px,
+    transparent 6px
+  );
+}
+
+.chain-bead {
+  width: 12px;
+  height: 16px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fff5dc 0%, #c8a86b 100%);
+  box-shadow: 0 0 12px rgba(255, 232, 180, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.5);
 }
 
 .lamp-hint {
-  margin-top: 14px;
+  margin-top: 12px;
   font-family: var(--mono);
   font-size: 0.58rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(255, 232, 180, 0.78);
+  transition: opacity 0.25s ease;
+}
+
+.dim-lamp.is-pulling .lamp-hint,
+.dim-lamp.is-bright .lamp-hint {
+  opacity: 0;
 }
 
 .lamp-story {
   max-width: 640px;
   width: 100%;
   text-align: left;
-  padding-top: 38px;
+  padding-top: 44px;
+  transition: opacity 0.45s ease;
 }
 
 .lighthouse-title {

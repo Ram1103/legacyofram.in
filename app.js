@@ -17,7 +17,7 @@
   const beats = Array.from(document.querySelectorAll(".beat"));
   const backBtn = document.getElementById("back-btn");
   const soundBtn = document.getElementById("sound-btn");
-  const lampFlood = document.getElementById("lamp-flood");
+  const lampBloom = document.getElementById("lamp-bloom");
   const srLive = document.getElementById("sr-live");
 
   /* ------------------------------------------------------------------------
@@ -253,39 +253,135 @@
     }, reduced ? 200 : 1550);
   }
 
-  // Special Beat 5 (Dim Lamp) -> Full White Radial Flood -> Beat 6
+  // Special Beat 5 (Tactile Pull-Chain Lamp) -> Organic Volumetric Light Bloom -> Beat 6
   const dimLampBtn = document.getElementById("dim-lamp-btn");
-  function triggerLampFlood() {
+  let lampDragging = false;
+  let lampStartY = 0;
+  let lampPull = 0;
+
+  function syncLampOrigin() {
+    if (!dimLampBtn || !lampBloom) return;
+    const bulb = dimLampBtn.querySelector(".lamp-bulb");
+    const r = (bulb || dimLampBtn).getBoundingClientRect();
+    const xPct = ((r.left + r.width / 2) / Math.max(1, window.innerWidth)) * 100;
+    const yPct = ((r.top + r.height / 2) / Math.max(1, window.innerHeight)) * 100;
+    lampBloom.style.setProperty("--lx", `${xPct.toFixed(1)}%`);
+    lampBloom.style.setProperty("--ly", `${yPct.toFixed(1)}%`);
+  }
+
+  function setLampPull(px) {
+    lampPull = Math.max(0, Math.min(82, px));
+    const ratio = Math.min(1, lampPull / 62);
+    dimLampBtn?.style.setProperty("--pull", `${lampPull.toFixed(1)}px`);
+    dimLampBtn?.style.setProperty("--glow", ratio.toFixed(3));
+    if (lampBloom && !lampBloom.classList.contains("is-full")) {
+      lampBloom.style.opacity = (ratio * 0.65).toFixed(3);
+    }
+  }
+
+  function triggerLampFlood(fromManualPull = false) {
     if (busy || current !== 5) return;
     busy = true;
+    syncLampOrigin();
+
+    if (!fromManualPull && !reduced) {
+      // Animate a crisp physical tug down on the chain, then spring back as the light flares!
+      dimLampBtn?.style.setProperty("--pull", "42px");
+      dimLampBtn?.style.setProperty("--glow", "0.75");
+      setTimeout(() => {
+        dimLampBtn?.style.setProperty("--pull", "0px");
+        completeBloom();
+      }, 220);
+    } else {
+      dimLampBtn?.style.setProperty("--pull", "0px");
+      completeBloom();
+    }
+  }
+
+  function completeBloom() {
+    dimLampBtn?.classList.remove("is-pulling");
     dimLampBtn?.classList.add("is-bright");
     Sound.lampFlood();
-    lampFlood?.classList.add("is-flooding");
+    if (lampBloom) {
+      lampBloom.classList.add("is-full");
+    }
 
     setTimeout(() => {
       showBeat(6);
       setTimeout(() => {
-        lampFlood?.classList.remove("is-flooding");
+        if (lampBloom) {
+          lampBloom.classList.remove("is-full");
+          lampBloom.style.opacity = "0";
+        }
         dimLampBtn?.classList.remove("is-bright");
+        dimLampBtn?.style.setProperty("--pull", "0px");
+        dimLampBtn?.style.setProperty("--glow", "0");
         busy = false;
-      }, 360);
-    }, reduced ? 120 : 980);
+      }, 420);
+    }, reduced ? 120 : 860);
   }
 
-  dimLampBtn?.addEventListener("click", (e) => {
+  // Real drag-to-pull on the lamp chain (mouse + touch) AND tap fallback
+  dimLampBtn?.addEventListener("pointerdown", (e) => {
+    if (busy || current !== 5) return;
     e.stopPropagation();
-    triggerLampFlood();
+    syncLampOrigin();
+    lampDragging = true;
+    lampStartY = e.clientY;
+    lampPull = 0;
+    dimLampBtn.classList.add("is-pulling");
+    dimLampBtn.setPointerCapture?.(e.pointerId);
+  });
+
+  dimLampBtn?.addEventListener("pointermove", (e) => {
+    if (!lampDragging || busy) return;
+    const dy = Math.max(0, e.clientY - lampStartY);
+    setLampPull(dy * 0.85);
+    if (lampPull >= 52) {
+      lampDragging = false;
+      triggerLampFlood(true);
+    }
+  });
+
+  function finishLampDrag(e) {
+    if (!lampDragging) return;
+    lampDragging = false;
+    dimLampBtn?.classList.remove("is-pulling");
+    const dy = e ? Math.max(0, e.clientY - lampStartY) : 0;
+    if (dy < 12) {
+      // Quick tap on lamp -> auto-pull & brighten!
+      triggerLampFlood(false);
+    } else if (lampPull >= 36) {
+      triggerLampFlood(true);
+    } else {
+      // Released early -> spring chain back up and dim light smoothly
+      setLampPull(0);
+    }
+  }
+
+  dimLampBtn?.addEventListener("pointerup", finishLampDrag);
+  dimLampBtn?.addEventListener("pointercancel", () => {
+    lampDragging = false;
+    dimLampBtn?.classList.remove("is-pulling");
+    setLampPull(0);
+  });
+  dimLampBtn?.addEventListener("click", (e) => e.stopPropagation());
+  dimLampBtn?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      triggerLampFlood(false);
+    }
   });
 
   // Tap ANYWHERE on every screen (Beats 0..9) to advance, cleanly ignoring interactive elements
   document.getElementById("story")?.addEventListener("click", (e) => {
     if (busy || !mentorDetail.hidden) return;
-    if (e.target.closest("button, a, canvas, .md-sheet")) return;
+    if (e.target.closest("button, a, canvas, .md-sheet, .dim-lamp")) return;
 
     if (current === 0) {
       triggerLightYear();
     } else if (current === 5) {
-      triggerLampFlood();
+      triggerLampFlood(false);
     } else if (current >= 2 && current <= 9) {
       Sound.tap();
       showBeat(current + 1);

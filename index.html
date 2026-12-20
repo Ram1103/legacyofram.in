@@ -39,8 +39,8 @@
     <canvas id="lightyear-canvas" aria-hidden="true"></canvas>
     <!-- Subtle film grain -->
     <div class="grain" aria-hidden="true"></div>
-    <!-- Expanding Radial Light Flood from the Dim Lamp -->
-    <div class="lamp-flood" id="lamp-flood" aria-hidden="true"></div>
+    <!-- Soft Volumetric Lamp Light Bloom (organically illuminates black room into white!) -->
+    <div class="lamp-bloom" id="lamp-bloom" aria-hidden="true"></div>
     <!-- Screen-reader announcements -->
     <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
@@ -146,22 +146,28 @@
         <span class="tap-cue">tap anywhere to continue</span>
       </section>
 
-      <!-- BEAT 5: Community + Interactive Dim Lamp (Tap lamp -> floods pure white!) -->
+      <!-- BEAT 5: Community + Tactile Pull-Chain Lamp -->
       <section class="beat b-lamp" id="beat-5" data-beat="5" data-world="dark" aria-labelledby="h-b5" hidden>
-        <button
-          type="button"
+        <div
           class="dim-lamp"
           id="dim-lamp-btn"
-          aria-label="Tap the dim lamp to brighten and light up the page"
+          role="button"
+          tabindex="0"
+          aria-label="Pull or tap the lamp chain to brighten the light"
         >
           <span class="lamp-cord" aria-hidden="true"></span>
           <span class="lamp-shade" aria-hidden="true"></span>
           <span class="lamp-bulb" aria-hidden="true"></span>
           <span class="lamp-cone" aria-hidden="true"></span>
-          <span class="lamp-hint">tap lamp</span>
-        </button>
+          <!-- Tactile Pull Chain hanging from the lamp -->
+          <span class="pull-chain" id="pull-chain" aria-hidden="true">
+            <span class="chain-line"></span>
+            <span class="chain-bead"></span>
+          </span>
+          <span class="lamp-hint" id="lamp-hint">pull or tap</span>
+        </div>
 
-        <div class="lamp-story">
+        <div class="lamp-story" id="lamp-story">
           <span class="eyebrow">04 · THE LIGHTHOUSE</span>
           <h2 id="h-b5" tabindex="-1" class="lighthouse-title">
             Found a community that didn’t just help me grow.
@@ -173,7 +179,7 @@
           <p class="lamp-meta">GDG CHENNAI · BUILDERS · FRIENDS</p>
         </div>
 
-        <span class="tap-cue">tap the dim lamp to brighten</span>
+        <span class="tap-cue">pull the lamp chain to brighten</span>
       </section>
 
       <!-- BEAT 6: Pure White — Mentors Intro -->
