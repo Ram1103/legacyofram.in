@@ -277,30 +277,41 @@
     triggerLampFlood();
   });
 
-  // Tap-to-continue on pure story beats
-  document.getElementById("beat-0")?.addEventListener("click", () => triggerLightYear());
-  document.getElementById("beat-2")?.addEventListener("click", () => { Sound.tap(); showBeat(3); });
-  document.getElementById("beat-3")?.addEventListener("click", () => { Sound.tap(); showBeat(4); });
-  document.getElementById("beat-4")?.addEventListener("click", () => { Sound.tap(); showBeat(5); });
-  document.getElementById("beat-5")?.addEventListener("click", () => triggerLampFlood());
-  document.getElementById("beat-6")?.addEventListener("click", () => { Sound.tap(); showBeat(7); });
+  // Tap ANYWHERE on every screen (Beats 0..9) to advance, cleanly ignoring interactive elements
+  document.getElementById("story")?.addEventListener("click", (e) => {
+    if (busy || !mentorDetail.hidden) return;
+    if (e.target.closest("button, a, canvas, .md-sheet")) return;
 
-  document.getElementById("mentors-next-btn")?.addEventListener("click", () => {
+    if (current === 0) {
+      triggerLightYear();
+    } else if (current === 5) {
+      triggerLampFlood();
+    } else if (current >= 2 && current <= 9) {
+      Sound.tap();
+      showBeat(current + 1);
+    }
+  });
+
+  document.getElementById("mentors-next-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
     Sound.tap();
     showBeat(8);
   });
 
-  document.getElementById("work-next-btn")?.addEventListener("click", () => {
+  document.getElementById("work-next-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
     Sound.tap();
     showBeat(9);
   });
 
-  document.getElementById("play-next-btn")?.addEventListener("click", () => {
+  document.getElementById("play-next-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
     Sound.tap();
     showBeat(10);
   });
 
-  document.getElementById("replay-story-btn")?.addEventListener("click", () => {
+  document.getElementById("replay-story-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
     Sound.tap();
     showBeat(0);
   });
@@ -315,36 +326,39 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. BEAT 7 — MENTORS WALLET STACK & FULL-BLEED EXPAND DETAIL
-     (Easy to customize with your exact mentors' names, photos & LinkedIn!)
+     4. BEAT 7 — REAL MENTORS WALLET STACK & FULL-BLEED EXPAND DETAIL
      ------------------------------------------------------------------------ */
   const MENTORS = [
     {
-      monogram: "M1",
-      name: "Community Mentor",
-      role: "GDG CHENNAI · LEADERSHIP",
-      text: "Showed me that great communities aren’t built by titles — they’re built by showing up, lifting others, and keeping the light on for the next builder.",
-      linkedin: "https://www.linkedin.com/in/a-ramachandran/",
+      monogram: "KS",
+      org: "KANA LABS",
+      name: "Karthik Subramanian",
+      role: "CEO & CO FOUNDER · KANA LABS",
+      text: "Founder and CEO of Kana Labs, building multi chain Web3 infrastructure and DeFi products. Showed me what bold founder conviction, sharp product judgment, and relentless execution look like up close.",
+      linkedin: "https://www.linkedin.com/search/results/all/?keywords=Karthik%20Subramanian%20Kana%20Labs",
     },
     {
-      monogram: "M2",
-      name: "Engineering Mentor",
-      role: "GEN DIGITAL · SYSTEMS & CRAFT",
-      text: "Taught me how to think past the first working solution — to care deeply about security, scale, and the human on the other side of the screen.",
-      linkedin: "https://www.linkedin.com/in/a-ramachandran/",
+      monogram: "BR",
+      org: "BUILD2LEARN",
+      name: "Bhavani Ravi",
+      role: "INDEPENDENT CONTRACTOR · BUILD2LEARN",
+      text: "Independent software engineer, AI consultant, Apache Airflow Champion, and creator of Build2Learn. Taught me to learn by shipping, share generously with communities, and turn curiosity into real software.",
+      linkedin: "https://www.linkedin.com/in/bhavanicodes/",
     },
     {
-      monogram: "M3",
-      name: "Design & Product Mentor",
-      role: "PRODUCT THINKING · PUSHING BOUNDARIES",
-      text: "Challenged me to question every default, tear products down to first principles, and keep pushing my taste higher every single week.",
-      linkedin: "https://www.linkedin.com/in/a-ramachandran/",
+      monogram: "AR",
+      org: "NEW WORLD FOUNDRY",
+      name: "Aneesha Reihana",
+      role: "FOUNDER · NEW WORLD FOUNDRY & 1 ASSET EXCHANGE",
+      text: "Founder of New World Foundry and 1 Asset Exchange, pioneering fintech, digital asset tokenization, and creative Web3 economies across Singapore and beyond. Pushed me to think bigger across tech, design, and global impact.",
+      linkedin: "https://www.linkedin.com/search/results/all/?keywords=Aneesha%20Reihana",
     },
   ];
 
   const mentorDetail = document.getElementById("mentor-detail");
   const mdSheet = document.getElementById("md-sheet");
   const mdMonogram = document.getElementById("md-monogram");
+  const mdOrg = document.getElementById("md-org");
   const mdRole = document.getElementById("md-role");
   const mdName = document.getElementById("md-name");
   const mdText = document.getElementById("md-text");
@@ -356,6 +370,7 @@
     Sound.card();
     mdSheet.dataset.color = String(idx);
     mdMonogram.textContent = m.monogram;
+    if (mdOrg) mdOrg.textContent = m.org;
     mdRole.textContent = m.role;
     mdName.textContent = m.name;
     mdText.textContent = m.text;
@@ -442,10 +457,10 @@
   const cupStat = document.getElementById("cup-stat");
   const cupNote = document.getElementById("cup-note");
   const CUP_STEPS = [
-    [0, "Tap to pour a shot — half my best ideas started next to an espresso.", "Pour shot +"],
-    [35, "First shot pulled. Ideas are warming up — give it another hit.", "Double shot +"],
+    [0, "Tap to pour a shot. Half my best ideas started next to an espresso.", "Pour shot +"],
+    [35, "First shot pulled. Ideas are warming up, give it another hit.", "Double shot +"],
     [70, "Golden crema locked in. Suddenly spotting three UX details in every app.", "Top it off +"],
-    [100, "100% caffeinated. Officially ready for a two-hour product & AI tangent.", "Fresh cup ↺"],
+    [100, "100% caffeinated. Officially ready for a long product & AI tangent.", "Fresh cup ↺"],
   ];
   let cupStep = 0;
 
@@ -597,7 +612,7 @@
      5C. BEAT 10 — INLINE SENTENCE COMPOSER
      ------------------------------------------------------------------------ */
   const SLOTS = {
-    format: ["coffee", "a badminton match", "a bike ride", "a quick 15-min call"],
+    format: ["coffee", "a badminton match", "a bike ride", "a quick call"],
     topic: ["AI & engineering", "a product teardown", "GDG Chennai & DevFest", "building something new"],
     when: ["this week", "this weekend", "soon in Chennai", "virtually anytime"],
   };
@@ -615,7 +630,7 @@
     wTopic.textContent = t;
     wWhen.textContent = w;
     mailBtn.href = `mailto:a.ramachandran.2002@gmail.com?subject=${encodeURIComponent(
-      `${f} — ${t}`
+      `${f} & ${t}`
     )}&body=${encodeURIComponent(
       `Hey Ram,\n\nLet's grab ${f} and talk about ${t}, ideally ${w}.\n\nBest,`
     )}`;

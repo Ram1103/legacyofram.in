@@ -266,7 +266,11 @@ body[data-beat="5"] .corner-right {
 .b-origin,
 .b-dw,
 .b-about,
-.b-mentors-intro {
+.b-lamp,
+.b-mentors-intro,
+.b-mentors-stack,
+.b-work,
+.b-play {
   cursor: pointer;
 }
 
