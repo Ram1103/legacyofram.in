@@ -490,10 +490,9 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. BEAT 8 — HORIZONTAL FANNED WORK CARD DECK
+     5. BEAT 8 — HORIZONTAL FANNED WORK CARD DECK (6 CARDS, DIRECT TAP)
      ------------------------------------------------------------------------ */
   const fanCards = Array.from(document.querySelectorAll(".f-card"));
-  const fanIndicator = document.getElementById("fan-indicator");
   let fanIdx = 0;
 
   function renderFan(activeIdx) {
@@ -503,27 +502,16 @@
       const order = (i - fanIdx + fanCards.length) % fanCards.length;
       card.dataset.order = String(order);
     });
-    if (fanIndicator) {
-      fanIndicator.textContent = `0${fanIdx + 1} / 0${fanCards.length} · tap card to cycle`;
-    }
   }
 
   fanCards.forEach((card) => {
-    card.addEventListener("click", () => {
+    card.addEventListener("click", (e) => {
+      e.stopPropagation();
       Sound.card();
       const i = Number(card.dataset.work);
       if (card.dataset.order === "0") renderFan(fanIdx + 1);
       else renderFan(i);
     });
-  });
-
-  document.getElementById("fan-prev")?.addEventListener("click", () => {
-    Sound.card();
-    renderFan(fanIdx - 1);
-  });
-  document.getElementById("fan-next")?.addEventListener("click", () => {
-    Sound.card();
-    renderFan(fanIdx + 1);
   });
 
   renderFan(0);

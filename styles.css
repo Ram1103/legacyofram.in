@@ -991,15 +991,19 @@ body[data-beat="5"] .corner-right {
   transition: transform 0.5s var(--spring), opacity 0.35s ease;
 }
 
-.f-card--0 { background: #ff7417; }
-.f-card--1 { background: #f01ae5; }
-.f-card--2 { background: #18d927; color: #07220a; }
-.f-card--3 { background: #121214; color: #ffffff; }
+.f-card--0 { background: #141416; color: #ffffff; }
+.f-card--1 { background: #ff7417; color: #ffffff; }
+.f-card--2 { background: #f01ae5; color: #ffffff; }
+.f-card--3 { background: #2355d8; color: #ffffff; }
+.f-card--4 { background: #18d927; color: #07220a; }
+.f-card--5 { background: #5c3317; color: #fff8ef; }
 
-.f-card[data-order="0"] { z-index: 4; transform: translate(0, 0) rotate(0deg) scale(1); }
-.f-card[data-order="1"] { z-index: 3; transform: translate(-26px, 4px) rotate(-6deg) scale(0.95); opacity: 0.92; }
-.f-card[data-order="2"] { z-index: 2; transform: translate(-52px, 10px) rotate(-12deg) scale(0.9); opacity: 0.85; }
-.f-card[data-order="3"] { z-index: 1; transform: translate(24px, 10px) rotate(7deg) scale(0.9); opacity: 0.78; }
+.f-card[data-order="0"] { z-index: 6; transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+.f-card[data-order="1"] { z-index: 5; transform: translate(-24px, 4px) rotate(-5deg) scale(0.95); opacity: 0.94; }
+.f-card[data-order="2"] { z-index: 4; transform: translate(-46px, 10px) rotate(-10deg) scale(0.9); opacity: 0.86; }
+.f-card[data-order="3"] { z-index: 3; transform: translate(24px, 6px) rotate(6deg) scale(0.94); opacity: 0.88; }
+.f-card[data-order="4"] { z-index: 2; transform: translate(44px, 12px) rotate(11deg) scale(0.88); opacity: 0.78; }
+.f-card[data-order="5"] { z-index: 1; transform: translate(0, 14px) rotate(0deg) scale(0.84); opacity: 0.5; }
 
 .fc-top {
   display: flex;
@@ -1422,9 +1426,10 @@ body[data-beat="5"] .corner-right {
 
   .dim-lamp { right: 14px; }
 
-  .f-card[data-order="1"] { transform: translate(-18px, 4px) rotate(-5deg) scale(0.95); }
-  .f-card[data-order="2"] { transform: translate(-34px, 10px) rotate(-10deg) scale(0.9); }
-  .f-card[data-order="3"] { transform: translate(16px, 10px) rotate(6deg) scale(0.9); }
+  .f-card[data-order="1"] { transform: translate(-16px, 4px) rotate(-4deg) scale(0.95); }
+  .f-card[data-order="2"] { transform: translate(-30px, 10px) rotate(-9deg) scale(0.9); }
+  .f-card[data-order="3"] { transform: translate(16px, 6px) rotate(5deg) scale(0.94); }
+  .f-card[data-order="4"] { transform: translate(30px, 12px) rotate(9deg) scale(0.88); }
 
   /* Beat 9 Coffee & Badminton on Phone */
   .play-head {
