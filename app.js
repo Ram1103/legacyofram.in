@@ -239,17 +239,16 @@
     if (!beat0) return { start() {}, stop() {} };
     const scenes = Array.from(beat0.querySelectorAll(".ki-scene"));
     const TIMELINE = [
-      { id: 0,  bg: "light", ms: 2100 }, // START: Moving Grid + Hey + waving hand
-      { id: 1,  bg: "light", ms: 1350 }, // Match-cut: Grid expands + Ram portrait + I'm Ram|
-      { id: 2,  bg: "light", ms: 1250 }, // Portrait continues + from Chennai
-      { id: 3,  bg: "light", ms: 1350 }, // Portrait continues + Your (iris swells to black)
-      { id: 4,  bg: "dark",  ms: 1850 }, // Match-cut: Graphic Eye opens, glances, blinks
-      { id: 5,  bg: "light", ms: 1350 }, // Creative Engineer
-      { id: 6,  bg: "light", ms: 1350 }, // Creative Designer
-      { id: 7,  bg: "light", ms: 1350 }, // Creative Organizer
-      { id: 8,  bg: "light", ms: 1450 }, // Creative Builder
-      { id: 9,  bg: "light", ms: 1600 }, // Ramachandran A.
-      { id: 10, bg: "dark",  ms: 1650 }, // RAM -> loops back into HEY + moving grid
+      { id: 0, bg: "light", ms: 2100 }, // START: Moving Grid + Hey + waving hand
+      { id: 1, bg: "light", ms: 1350 }, // Match-cut: Grid expands + Ram portrait + I'm Ram|
+      { id: 2, bg: "light", ms: 1250 }, // Portrait continues + from Chennai
+      { id: 3, bg: "light", ms: 1350 }, // Portrait continues + Your (iris swells to black)
+      { id: 4, bg: "dark",  ms: 1850 }, // Match-cut: Graphic Eye opens, glances, blinks
+      { id: 5, bg: "light", ms: 1350 }, // Creative Engineer
+      { id: 6, bg: "light", ms: 1350 }, // Creative Designer
+      { id: 7, bg: "light", ms: 1350 }, // Creative Organizer
+      { id: 8, bg: "light", ms: 1450 }, // Creative Builder
+      { id: 9, bg: "light", ms: 0    }, // STOP: Ramachandran A.
     ];
     let step = 0;
     let timer = null;
@@ -272,7 +271,11 @@
     function tick() {
       apply(step);
       const wait = TIMELINE[step].ms;
-      step = (step + 1) % TIMELINE.length;
+      if (!wait || step >= TIMELINE.length - 1) {
+        timer = null;
+        return;
+      }
+      step += 1;
       timer = setTimeout(tick, wait);
     }
 
