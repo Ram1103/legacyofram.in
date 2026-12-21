@@ -239,17 +239,17 @@
     if (!beat0) return { start() {}, stop() {} };
     const scenes = Array.from(beat0.querySelectorAll(".ki-scene"));
     const TIMELINE = [
-      { id: 0, bg: "light", ms: 1050 }, // Ramachandran A.
-      { id: 1, bg: "dark",  ms: 1050 }, // RAM
-      { id: 2, bg: "light", ms: 1200 }, // Grid + Hey + waving hand
-      { id: 3, bg: "light", ms: 620  }, // Silhouette + I'm Ram|
-      { id: 4, bg: "light", ms: 520  }, // Silhouette + a
-      { id: 5, bg: "light", ms: 620  }, // Silhouette + Your
-      { id: 6, bg: "dark",  ms: 1150 }, // Graphic Eye
-      { id: 7, bg: "light", ms: 900  }, // Creative Engineer
-      { id: 8, bg: "light", ms: 900  }, // Creative Designer
-      { id: 9, bg: "light", ms: 900  }, // Creative Organizer
-      { id: 10, bg: "light", ms: 1050 }, // Creative Partner
+      { id: 0,  bg: "light", ms: 1450 }, // START: Moving Grid + Hey + waving hand
+      { id: 1,  bg: "light", ms: 760  }, // Match-cut: Grid expands + Ram portrait + I'm Ram|
+      { id: 2,  bg: "light", ms: 620  }, // Portrait continues + from Chennai
+      { id: 3,  bg: "light", ms: 760  }, // Portrait continues + Your (iris swells to black)
+      { id: 4,  bg: "dark",  ms: 1200 }, // Match-cut: Graphic Eye opens, glances, blinks
+      { id: 5,  bg: "light", ms: 860  }, // Creative Engineer
+      { id: 6,  bg: "light", ms: 860  }, // Creative Designer
+      { id: 7,  bg: "light", ms: 860  }, // Creative Organizer
+      { id: 8,  bg: "light", ms: 920  }, // Creative Builder
+      { id: 9,  bg: "light", ms: 1000 }, // Ramachandran A.
+      { id: 10, bg: "dark",  ms: 1000 }, // RAM -> loops back into HEY + moving grid
     ];
     let step = 0;
     let timer = null;
