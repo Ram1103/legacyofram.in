@@ -21,6 +21,39 @@
   const srLive = document.getElementById("sr-live");
 
   /* ------------------------------------------------------------------------
+     0. BUTTER.VIDEO-STYLE KINETIC WORD STAGGER ([data-butter])
+     ------------------------------------------------------------------------ */
+  function initButterText() {
+    document.querySelectorAll("[data-butter]").forEach((el) => {
+      let wordIdx = 0;
+      const walk = (node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent;
+          if (!text || !text.trim()) return;
+          const frag = document.createDocumentFragment();
+          text.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement("span");
+              span.className = "bw";
+              span.style.setProperty("--wi", String(wordIdx++));
+              span.textContent = part;
+              frag.appendChild(span);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== "BR") {
+          Array.from(node.childNodes).forEach(walk);
+        }
+      };
+      Array.from(el.childNodes).forEach(walk);
+    });
+  }
+  initButterText();
+
+  /* ------------------------------------------------------------------------
      1. SUBTLE WEB AUDIO SYNTHESIZER
      ------------------------------------------------------------------------ */
   const Sound = (() => {
@@ -375,7 +408,7 @@
 
   // Tap ANYWHERE on every screen (Beats 0..9) to advance, cleanly ignoring interactive elements
   document.getElementById("story")?.addEventListener("click", (e) => {
-    if (busy || !mentorDetail.hidden) return;
+    if (busy || !mentorDetail.hidden || isSubpageOpen()) return;
     if (e.target.closest("button, a, canvas, .md-sheet, .dim-lamp")) return;
 
     if (current === 0) {
@@ -490,8 +523,41 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. BEAT 8 — HORIZONTAL FANNED WORK CARD DECK (6 CARDS, DIRECT TAP)
+     5. BEAT 8 — HORIZONTAL FANNED WORK CARD DECK + DEDICATED SUB-PAGES
      ------------------------------------------------------------------------ */
+  const subPages = {
+    0: document.getElementById("page-photo"),
+    1: document.getElementById("page-projects"),
+    3: document.getElementById("page-talks"),
+  };
+
+  function isSubpageOpen() {
+    return Object.values(subPages).some((el) => el && !el.hidden);
+  }
+
+  function closeAllSubpages() {
+    Object.values(subPages).forEach((el) => {
+      if (el) el.hidden = true;
+    });
+  }
+
+  function openSubpage(workIdx) {
+    const page = subPages[workIdx];
+    if (!page) return false;
+    Sound.card();
+    page.hidden = false;
+    if (workIdx === 0) requestAnimationFrame(() => SebRing.layout());
+    return true;
+  }
+
+  document.querySelectorAll("[data-close-sub]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      Sound.tap();
+      closeAllSubpages();
+    });
+  });
+
   const fanCards = Array.from(document.querySelectorAll(".f-card"));
   let fanIdx = 0;
 
@@ -507,14 +573,288 @@
   fanCards.forEach((card) => {
     card.addEventListener("click", (e) => {
       e.stopPropagation();
-      Sound.card();
       const i = Number(card.dataset.work);
-      if (card.dataset.order === "0") renderFan(fanIdx + 1);
-      else renderFan(i);
+      if (card.dataset.order === "0") {
+        // Front card: open its dedicated full-screen page if it has one, else cycle!
+        if (!openSubpage(i)) {
+          Sound.card();
+          renderFan(fanIdx + 1);
+        }
+      } else {
+        Sound.card();
+        renderFan(i);
+      }
     });
   });
 
   renderFan(0);
+
+  /* --- 5A. PHOTOGRAPHY PAGE (sebneil.com rotating orbital ring, NO arrows) --- */
+  const SebRing = (() => {
+    const ring = document.getElementById("seb-ring");
+    const idxEl = document.getElementById("seb-index");
+    const titleEl = document.getElementById("seb-title");
+    const metaEl = document.getElementById("seb-meta");
+    if (!ring) return { layout() {} };
+
+    const SHOTS = [
+      {
+        title: "Chennai Golden Hour",
+        meta: "35MM · PORTRAIT · CHENNAI",
+        tag: "FRAME 01",
+        img: "./assets/ram_prof.jpg",
+        bg: "linear-gradient(145deg, #2b2119, #120e0b)",
+      },
+      {
+        title: "Marina Dawn Light",
+        meta: "COASTAL · MORNING RIDE · CHENNAI",
+        tag: "FRAME 02",
+        bg: "linear-gradient(155deg, #f39c6b 0%, #6f3b49 52%, #1a1826 100%)",
+      },
+      {
+        title: "Monochrome Geometry",
+        meta: "ARCHITECTURE · SHADOWS · 50MM",
+        tag: "FRAME 03",
+        bg: "linear-gradient(155deg, #d7dce3 0%, #5a616d 48%, #14161a 100%)",
+      },
+      {
+        title: "Midnight Espresso Run",
+        meta: "CAFE · LOW LIGHT · CHENNAI",
+        tag: "FRAME 04",
+        bg: "linear-gradient(155deg, #8b5a2b 0%, #3a2010 55%, #0e0906 100%)",
+      },
+      {
+        title: "DevFest Backstage",
+        meta: "GDG CHENNAI · COMMUNITY MOMENTS",
+        tag: "FRAME 05",
+        bg: "linear-gradient(155deg, #4285f4 0%, #1d3b75 52%, #0a1020 100%)",
+      },
+      {
+        title: "East Coast Highway",
+        meta: "BIKE RIDE · HORIZON · ECR",
+        tag: "FRAME 06",
+        bg: "linear-gradient(155deg, #34a88f 0%, #16494a 52%, #09181b 100%)",
+      },
+    ];
+
+    let active = 0;
+    const els = [];
+
+    SHOTS.forEach((s, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "seb-shot";
+      btn.setAttribute("aria-label", `Rotate to ${s.title}`);
+      btn.innerHTML = `
+        <span class="seb-art" style="background:${s.bg}">
+          ${s.img ? `<img src="${s.img}" alt="${s.title}" />` : ""}
+          <span class="seb-num">0${i + 1}</span>
+          <span class="seb-tag">${s.tag}</span>
+        </span>
+      `;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        Sound.card();
+        if (i === active) active = (active + 1) % SHOTS.length;
+        else active = i;
+        layout();
+      });
+      ring.appendChild(btn);
+      els.push(btn);
+    });
+
+    function layout() {
+      const rect = ring.getBoundingClientRect();
+      const rx = Math.min(200, (rect.width || 440) * 0.39);
+      const ry = Math.min(130, (rect.height || 340) * 0.34);
+
+      els.forEach((el, i) => {
+        const rel = (i - active + SHOTS.length) % SHOTS.length;
+        if (rel === 0) {
+          el.classList.add("is-center");
+          el.style.setProperty("--sx", "0px");
+          el.style.setProperty("--sy", "0px");
+          el.style.setProperty("--sr", "0deg");
+          el.style.setProperty("--ss", "1.46");
+          el.style.setProperty("--so", "1");
+          el.style.setProperty("--sz", "10");
+        } else {
+          el.classList.remove("is-center");
+          // Place remaining 5 shots symmetrically around the orbital ring
+          const stepAngle = ((rel - 1) / (SHOTS.length - 1)) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(stepAngle) * rx;
+          const y = Math.sin(stepAngle) * ry;
+          const rot = (x / Math.max(1, rx)) * 12;
+          el.style.setProperty("--sx", `${x.toFixed(1)}px`);
+          el.style.setProperty("--sy", `${y.toFixed(1)}px`);
+          el.style.setProperty("--sr", `${rot.toFixed(1)}deg`);
+          el.style.setProperty("--ss", "0.84");
+          el.style.setProperty("--so", "0.78");
+          el.style.setProperty("--sz", String(6 - rel));
+        }
+      });
+
+      const cur = SHOTS[active];
+      if (idxEl) idxEl.textContent = `0${active + 1} / 0${SHOTS.length}`;
+      if (titleEl) titleEl.textContent = cur.title;
+      if (metaEl) metaEl.textContent = cur.meta;
+    }
+
+    window.addEventListener("resize", () => {
+      if (!subPages[0]?.hidden) layout();
+    });
+    layout();
+
+    return { layout };
+  })();
+
+  /* --- 5B. DEV PROJECTS PAGE (heatbureau.com/projects studio showcase) --- */
+  const PROJECTS = [
+    {
+      tag: "PRODUCTION SYSTEMS",
+      glyph: "01",
+      role: "SOFTWARE DEVELOPMENT ENGINEER · GEN DIGITAL INC",
+      name: "Gen Digital Security",
+      desc: "Building consumer security products at scale across the Gen Digital ecosystem, focusing on resilient architecture and invisible protection.",
+      tags: ["Security", "Systems", "Full Stack", "Production"],
+      link: "https://www.gendigital.com/",
+      linkText: "Visit Gen Digital ↗",
+    },
+    {
+      tag: "INTERACTIVE STORY",
+      glyph: "02",
+      role: "DESIGN & FRONTEND ENGINEERING · 2026",
+      name: "legacyofram.in",
+      desc: "A zero scroll interactive story portfolio built with custom canvas physics, Web Audio synthesis, tactile pull chain lighting, and zero dependencies.",
+      tags: ["HTML5 Canvas", "Web Audio", "Motion Craft", "Cloudflare Pages"],
+      link: "https://legacyofram.in/",
+      linkText: "Live Site ↗",
+    },
+    {
+      tag: "COMMUNITY TECH",
+      glyph: "03",
+      role: "LEAD ORGANIZER · GDG CHENNAI",
+      name: "GDG Chennai Platform",
+      desc: "Supporting developer experiences, workshop tooling, and community operations for DevFest Chennai, Google I/O Extended, and Build with AI.",
+      tags: ["GDG Chennai", "DevFest", "Workshops", "Community"],
+      link: "https://gdg.community.dev/gdg-chennai/",
+      linkText: "GDG Chennai ↗",
+    },
+    {
+      tag: "AI & PROTOTYPES",
+      glyph: "04",
+      role: "EXPERIMENTS · AGENTIC WORKFLOWS",
+      name: "Agentic AI Lab",
+      desc: "Rapid weekend experiments exploring AI engineering, agentic workflows, product teardowns, and modern browser primitives.",
+      tags: ["Agentic AI", "Prototyping", "Product Teardowns"],
+      link: "https://github.com/Ram1103",
+      linkText: "GitHub (@Ram1103) ↗",
+    },
+  ];
+
+  const projRows = Array.from(document.querySelectorAll(".proj-row"));
+  const projVisual = document.getElementById("proj-visual");
+  const pvTag = document.getElementById("pv-tag");
+  const pvGlyph = document.getElementById("pv-glyph");
+  const prRole = document.getElementById("pr-role");
+  const prName = document.getElementById("pr-name");
+  const prDesc = document.getElementById("pr-desc");
+  const prTags = document.getElementById("pr-tags");
+  const prLink = document.getElementById("pr-link");
+
+  function selectProject(idx, sound = true) {
+    const p = PROJECTS[idx];
+    if (!p) return;
+    if (sound) Sound.tap();
+    projRows.forEach((r, i) => {
+      const on = i === idx;
+      r.classList.toggle("is-active", on);
+      r.setAttribute("aria-selected", String(on));
+    });
+    if (projVisual) projVisual.dataset.p = String(idx);
+    if (pvTag) pvTag.textContent = p.tag;
+    if (pvGlyph) pvGlyph.textContent = p.glyph;
+    if (prRole) prRole.textContent = p.role;
+    if (prName) prName.textContent = p.name;
+    if (prDesc) prDesc.textContent = p.desc;
+    if (prTags) prTags.innerHTML = p.tags.map((t) => `<span class="pr-tag">${t}</span>`).join("");
+    if (prLink) {
+      prLink.href = p.link;
+      prLink.textContent = p.linkText;
+    }
+  }
+
+  projRows.forEach((r) => {
+    const idx = Number(r.dataset.proj);
+    r.addEventListener("click", () => selectProject(idx, true));
+    r.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") selectProject(idx, false);
+    });
+  });
+  selectProject(0, false);
+
+  /* --- 5C. TALKS & CONFERENCES PAGE (generaladmission.house kinetic tumbler) --- */
+  const TALKS = [
+    {
+      foot: "CHENNAI · ANNUAL FLAGSHIP",
+      desc: "Organizing and hosting Chennai’s flagship annual developer conference with talks, codelabs, and an unforgettable hallway track.",
+      link: "https://gdg.community.dev/gdg-chennai/",
+      linkText: "Explore GDG Chennai ↗",
+    },
+    {
+      foot: "GOOGLE I/O EXTENDED · CHENNAI",
+      desc: "Bringing Google I/O home to Chennai through community keynotes, panel moderation, and live builder discussions.",
+      link: "https://gdg.community.dev/gdg-chennai/",
+      linkText: "Chapter Archive ↗",
+    },
+    {
+      foot: "WORKSHOPS · AI ENGINEERING",
+      desc: "Running practical Build with AI and Build with Android workshops where developers ship working AI workflows together.",
+      link: "https://www.linkedin.com/in/a-ramachandran/",
+      linkText: "LinkedIn Highlights ↗",
+    },
+    {
+      foot: "WEB3 · TECH · PRODUCT DESIGN",
+      desc: "Speaking, attending, and exchanging perspectives across Web3, software engineering, and product design conferences.",
+      link: "https://www.linkedin.com/in/a-ramachandran/",
+      linkText: "Connect on LinkedIn ↗",
+    },
+  ];
+
+  const gaRows = Array.from(document.querySelectorAll(".ga-row"));
+  const gaTumblerTrack = document.getElementById("ga-tumbler-track");
+  const gaIndexFoot = document.getElementById("ga-index-foot");
+  const gaDesc = document.getElementById("ga-desc");
+  const gaLink = document.getElementById("ga-link");
+
+  function selectTalk(idx, sound = true) {
+    const t = TALKS[idx];
+    if (!t) return;
+    if (sound) Sound.tap();
+    gaRows.forEach((r, i) => {
+      const on = i === idx;
+      r.classList.toggle("is-active", on);
+      r.setAttribute("aria-selected", String(on));
+    });
+    if (gaTumblerTrack) {
+      gaTumblerTrack.style.transform = `translateY(-${idx * 25}%)`;
+    }
+    if (gaIndexFoot) gaIndexFoot.textContent = t.foot;
+    if (gaDesc) gaDesc.textContent = t.desc;
+    if (gaLink) {
+      gaLink.href = t.link;
+      gaLink.textContent = t.linkText;
+    }
+  }
+
+  gaRows.forEach((r) => {
+    const idx = Number(r.dataset.talk);
+    r.addEventListener("click", () => selectTalk(idx, true));
+    r.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") selectTalk(idx, false);
+    });
+  });
+  selectTalk(0, false);
 
   /* ------------------------------------------------------------------------
      5B. BEAT 9 — INTERACTIVE COFFEE CUP & PLAYABLE BADMINTON COURT
@@ -737,6 +1077,13 @@
      6. KEYBOARD & SWIPE SUPPORT
      ------------------------------------------------------------------------ */
   document.addEventListener("keydown", (e) => {
+    if (isSubpageOpen()) {
+      if (e.key === "Escape") {
+        Sound.tap();
+        closeAllSubpages();
+      }
+      return;
+    }
     if (!mentorDetail.hidden) {
       if (e.key === "Escape") closeMentor();
       return;
@@ -777,7 +1124,7 @@
   document.addEventListener(
     "touchend",
     (e) => {
-      if (!mentorDetail.hidden || busy) return;
+      if (!mentorDetail.hidden || isSubpageOpen() || busy) return;
       if (e.target && e.target.closest("canvas")) return;
       const dx = e.changedTouches[0].clientX - sx;
       const dy = e.changedTouches[0].clientY - sy;

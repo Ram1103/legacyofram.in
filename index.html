@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Pinyon+Script&family=Syne:wght@800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -74,8 +74,11 @@
          ZERO-SCROLL STORY STAGE (100dvh × 100vw)
          ================================================================== -->
     <main class="story" id="story">
-      <!-- BEAT 0: hi i am RAM (Obsidian Black) -->
+      <!-- BEAT 0: Heat Bureau-inspired Intro Page -->
       <section class="beat b-intro" id="beat-0" data-beat="0" data-world="dark" aria-labelledby="h-b0">
+        <div class="heat-aura" aria-hidden="true"></div>
+        <span class="intro-meta intro-meta--tl" aria-hidden="true">CHENNAI · 13.08°N</span>
+        <span class="intro-meta intro-meta--br" aria-hidden="true">EDITION · 2026</span>
         <h1 id="h-b0" tabindex="-1" class="ram-lockup">
           <span class="hi-italic">hi, i am</span>
           <span class="ram-chrome">RAM</span>
@@ -89,13 +92,13 @@
         <span class="ly-whisper" aria-hidden="true">2026 → 2002</span>
       </section>
 
-      <!-- BEAT 2: 11th of March 2002 -->
+      <!-- BEAT 2: 11th of March 2002 (Butter-style kinetic word stagger) -->
       <section class="beat b-origin" id="beat-2" data-beat="2" data-world="dark" aria-labelledby="h-b2" hidden>
         <div class="editorial-center">
           <span class="eyebrow">01 · ORIGIN</span>
-          <h2 id="h-b2" tabindex="-1" class="display-dark">
+          <h2 id="h-b2" tabindex="-1" class="display-dark" data-butter>
             It all starts on<br />
-            <em class="serif-silver">11th of March, 2002.</em>
+            <em class="cursive-silver">11th of March, 2002.</em>
           </h2>
         </div>
         <span class="tap-cue">tap anywhere to continue</span>
@@ -105,9 +108,9 @@
       <section class="beat b-dw" id="beat-3" data-beat="3" data-world="dark" aria-labelledby="h-b3" hidden>
         <div class="editorial-center">
           <span class="eyebrow">02 · QUICK VERSION</span>
-          <h2 id="h-b3" tabindex="-1" class="display-dark">
+          <h2 id="h-b3" tabindex="-1" class="display-dark" data-butter>
             Don’t worry, not the full history.<br />
-            <em class="serif-silver">Just a little about myself.</em>
+            <em class="cursive-silver">Just a little about myself.</em>
           </h2>
         </div>
         <span class="tap-cue">tap anywhere to continue</span>
@@ -128,7 +131,7 @@
           <div class="about-body">
             <span class="eyebrow">03 · ABOUT ME</span>
             <h2 id="h-b4" tabindex="-1" class="about-heading">
-              Ramachandran A. <em class="serif-silver">in Chennai.</em>
+              Ramachandran A. <em class="cursive-silver">in Chennai.</em>
             </h2>
             <p class="about-copy">
               SDE at Gen Digital by day, loving strong coffee, books, exploring new places,
@@ -159,7 +162,6 @@
           <span class="lamp-shade" aria-hidden="true"></span>
           <span class="lamp-bulb" aria-hidden="true"></span>
           <span class="lamp-cone" aria-hidden="true"></span>
-          <!-- Tactile Pull Chain hanging from the lamp -->
           <span class="pull-chain" id="pull-chain" aria-hidden="true">
             <span class="chain-line"></span>
             <span class="chain-bead"></span>
@@ -169,7 +171,7 @@
 
         <div class="lamp-story" id="lamp-story">
           <span class="eyebrow">04 · THE LIGHTHOUSE</span>
-          <h2 id="h-b5" tabindex="-1" class="lighthouse-title">
+          <h2 id="h-b5" tabindex="-1" class="lighthouse-title" data-butter>
             Found a community that didn’t just help me grow.
             It shaped who I am today.
           </h2>
@@ -182,14 +184,14 @@
         <span class="tap-cue">pull the lamp chain to brighten</span>
       </section>
 
-      <!-- BEAT 6: Pure White — Mentors Intro -->
+      <!-- BEAT 6: Pure White Mentors Intro (Butter-style kinetic stagger) -->
       <section class="beat b-mentors-intro" id="beat-6" data-beat="6" data-world="light" aria-labelledby="h-b6" hidden>
         <div class="editorial-center editorial-left-lg">
           <span class="eyebrow eyebrow--light">05 · MENTORS</span>
-          <h2 id="h-b6" tabindex="-1" class="display-light">
-            It also helped me find my <em class="serif-red">mentors</em>,
+          <h2 id="h-b6" tabindex="-1" class="display-light" data-butter>
+            It also helped me find my <em class="cursive-red">mentors</em>,
             people who didn’t just shape me, but taught me how to keep
-            <em class="serif-red">pushing myself.</em>
+            <em class="cursive-red">pushing myself.</em>
           </h2>
         </div>
         <span class="tap-cue tap-cue--light">tap anywhere to continue</span>
@@ -284,7 +286,7 @@
                   <h3>Photography</h3>
                   <p>Capturing quiet frames, street light, and spontaneous stories whenever I am out exploring with a camera.</p>
                 </div>
-                <span class="fc-foot">Frames · Light · Stories</span>
+                <span class="fc-foot">Frames · Light · Open gallery ↗</span>
               </button>
 
               <button type="button" class="f-card f-card--1" data-work="1">
@@ -293,7 +295,7 @@
                   <h3>Experience</h3>
                   <p>Software Development Engineer at Gen Digital Inc, building consumer security products where protection feels invisible.</p>
                 </div>
-                <span class="fc-foot">Gen Digital · SDE · Scale</span>
+                <span class="fc-foot">Gen Digital · View projects ↗</span>
               </button>
 
               <button type="button" class="f-card f-card--2" data-work="2">
@@ -311,7 +313,7 @@
                   <h3>Conferences and Talks</h3>
                   <p>Speaking, hosting, and moderating across Web3, tech, and product design conferences with curious rooms.</p>
                 </div>
-                <span class="fc-foot">Speaker · Web3 · Product Design</span>
+                <span class="fc-foot">Speaker · Open archive ↗</span>
               </button>
 
               <button type="button" class="f-card f-card--4" data-work="4">
@@ -456,6 +458,151 @@
         </div>
       </section>
     </main>
+
+    <!-- ==================================================================
+         DEDICATED FULL-SCREEN SUB-PAGES (OPENED FROM FANNED CARDS)
+         ================================================================== -->
+
+    <!-- 1. PHOTOGRAPHY PAGE (sebneil.com-inspired rotating orbital ring, NO arrows) -->
+    <div class="subpage subpage--photo" id="page-photo" hidden role="dialog" aria-modal="true" aria-labelledby="ph-title">
+      <button type="button" class="sub-back sub-back--light" data-close-sub aria-label="Back to cards">← Back</button>
+
+      <div class="photo-shell">
+        <div class="photo-head">
+          <span class="eyebrow eyebrow--light">STEP BACK SHOTS · CLICK ANY FRAME TO ROTATE</span>
+          <h2 id="ph-title" class="photo-heading">
+            Through the <em class="cursive-red">lens.</em>
+          </h2>
+        </div>
+
+        <div class="seb-stage">
+          <!-- Rotating Orbital Ring (click any frame to rotate it to the spotlight!) -->
+          <div class="seb-ring" id="seb-ring" aria-label="Rotating photography ring">
+            <!-- Populated cleanly by JS -->
+          </div>
+
+          <!-- Center Focused Shot Details -->
+          <div class="seb-caption" id="seb-caption">
+            <span class="seb-index" id="seb-index">01 / 06</span>
+            <h3 class="seb-title" id="seb-title">Chennai Golden Hour</h3>
+            <p class="seb-meta" id="seb-meta">35mm · Street Light · Chennai</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. DEV PROJECTS PAGE (heatbureau.com/projects-inspired dark studio showcase) -->
+    <div class="subpage subpage--projects" id="page-projects" hidden role="dialog" aria-modal="true" aria-labelledby="pr-title">
+      <div class="heat-aura heat-aura--proj" aria-hidden="true"></div>
+      <button type="button" class="sub-back sub-back--dark" data-close-sub aria-label="Back to cards">← Back</button>
+
+      <div class="proj-shell">
+        <div class="proj-left">
+          <span class="eyebrow">SELECTED ENGINEERING · EXPERIENCE</span>
+          <h2 id="pr-title" class="proj-heading">
+            Built to <em class="cursive-silver">ship.</em>
+          </h2>
+
+          <div class="proj-list" role="tablist" aria-label="Engineering projects">
+            <button type="button" class="proj-row is-active" data-proj="0" role="tab" aria-selected="true">
+              <span class="pr-n">01</span>
+              <span class="pr-t">Gen Digital Security</span>
+              <span class="pr-y">SDE · LIVE</span>
+            </button>
+            <button type="button" class="proj-row" data-proj="1" role="tab" aria-selected="false">
+              <span class="pr-n">02</span>
+              <span class="pr-t">legacyofram.in</span>
+              <span class="pr-y">STORY · 2026</span>
+            </button>
+            <button type="button" class="proj-row" data-proj="2" role="tab" aria-selected="false">
+              <span class="pr-n">03</span>
+              <span class="pr-t">GDG Chennai Platform</span>
+              <span class="pr-y">COMMUNITY</span>
+            </button>
+            <button type="button" class="proj-row" data-proj="3" role="tab" aria-selected="false">
+              <span class="pr-n">04</span>
+              <span class="pr-t">Agentic AI Lab</span>
+              <span class="pr-y">EXPERIMENTS</span>
+            </button>
+          </div>
+        </div>
+
+        <article class="proj-preview" id="proj-preview">
+          <div class="proj-visual" id="proj-visual" data-p="0">
+            <span class="pv-tag" id="pv-tag">PRODUCTION SYSTEMS</span>
+            <div class="pv-glyph" id="pv-glyph">01</div>
+          </div>
+          <div class="proj-copy">
+            <span class="pr-role" id="pr-role">SOFTWARE DEVELOPMENT ENGINEER · GEN DIGITAL INC</span>
+            <h3 class="pr-name" id="pr-name">Gen Digital Security</h3>
+            <p class="pr-desc" id="pr-desc">
+              Building consumer security products at scale across the Gen Digital ecosystem, focusing on resilient architecture and invisible protection.
+            </p>
+            <div class="pr-foot">
+              <div class="pr-tags" id="pr-tags"></div>
+              <a id="pr-link" href="https://www.gendigital.com/" target="_blank" rel="noopener noreferrer" class="pr-ext">
+                Visit ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 3. TALKS & CONFERENCES PAGE (generaladmission.house-inspired kinetic index) -->
+    <div class="subpage subpage--talks" id="page-talks" hidden role="dialog" aria-modal="true" aria-labelledby="tk-title">
+      <button type="button" class="sub-back sub-back--light" data-close-sub aria-label="Back to cards">← Back</button>
+
+      <div class="ga-shell">
+        <!-- Giant Kinetic Tumbling Index (generaladmission.house signature!) -->
+        <div class="ga-index-col" aria-hidden="true">
+          <div class="ga-tumbler">
+            <div class="ga-tumbler-track" id="ga-tumbler-track">
+              <span>01</span>
+              <span>02</span>
+              <span>03</span>
+              <span>04</span>
+            </div>
+          </div>
+          <span class="ga-index-foot" id="ga-index-foot">CHENNAI · LIVE STAGE</span>
+        </div>
+
+        <div class="ga-content-col">
+          <span class="eyebrow eyebrow--light">CONFERENCES AND TALKS · ARCHIVE</span>
+          <h2 id="tk-title" class="ga-heading">
+            Rooms that <em class="cursive-red">sparked</em> ideas.
+          </h2>
+
+          <div class="ga-list" role="tablist" aria-label="Talks and conferences">
+            <button type="button" class="ga-row is-active" data-talk="0" role="tab" aria-selected="true">
+              <span class="ga-r-title">DevFest Chennai</span>
+              <span class="ga-r-role">Lead Organizer · Stage Host</span>
+            </button>
+            <button type="button" class="ga-row" data-talk="1" role="tab" aria-selected="false">
+              <span class="ga-r-title">Google I/O Extended</span>
+              <span class="ga-r-role">Co Host · Moderator</span>
+            </button>
+            <button type="button" class="ga-row" data-talk="2" role="tab" aria-selected="false">
+              <span class="ga-r-title">Build with AI</span>
+              <span class="ga-r-role">Workshops · Agentic Workflows</span>
+            </button>
+            <button type="button" class="ga-row" data-talk="3" role="tab" aria-selected="false">
+              <span class="ga-r-title">Web3, Tech &amp; Design Stages</span>
+              <span class="ga-r-role">Speaker · Panelist</span>
+            </button>
+          </div>
+
+          <div class="ga-detail">
+            <p class="ga-desc" id="ga-desc">
+              Organizing and hosting Chennai’s flagship annual developer conference with talks, codelabs, and an unforgettable hallway track.
+            </p>
+            <a id="ga-link" href="https://gdg.community.dev/gdg-chennai/" target="_blank" rel="noopener noreferrer" class="ga-ext">
+              Explore GDG Chennai ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script src="./app.js" defer></script>
   </body>
