@@ -386,7 +386,7 @@ body[data-beat="5"] .corner-right {
   padding: 0;
   background: #ffffff;
   color: #111114;
-  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s var(--ease), transform 0.55s var(--ease);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
 
 .b-intro[data-kbg="dark"] {
@@ -395,11 +395,21 @@ body[data-beat="5"] .corner-right {
 }
 
 .b-intro[data-kbg="light"] .ki-tap-cue {
-  color: rgba(17, 17, 20, 0.45);
+  color: rgba(17, 17, 20, 0.56);
+}
+
+.b-intro[data-kscene="1"] .ki-tap-cue,
+.b-intro[data-kscene="2"] .ki-tap-cue,
+.b-intro[data-kscene="3"] .ki-tap-cue {
+  background: rgba(255, 255, 255, 0.86);
+  color: #111114;
+  padding: 6px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
 }
 
 .b-intro[data-kbg="dark"] .ki-tap-cue {
-  color: rgba(255, 255, 255, 0.52);
+  color: rgba(255, 255, 255, 0.58);
 }
 
 /* Flip corner sound button contrast cleanly during white intro scenes */
@@ -469,10 +479,10 @@ body[data-beat="0"][data-intro-bg="light"] .corner-btn {
 .ki-gl-h1 { top: var(--gy1); }
 .ki-gl-h2 { top: var(--gy2); }
 
-.b-intro[data-kscene="0"] .ki-gl-v1 { animation: ki-grid-v1 1.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.b-intro[data-kscene="0"] .ki-gl-v2 { animation: ki-grid-v2 1.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.b-intro[data-kscene="0"] .ki-gl-h1 { animation: ki-grid-h1 1.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.b-intro[data-kscene="0"] .ki-gl-h2 { animation: ki-grid-h2 1.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.b-intro[data-kscene="0"] .ki-gl-v1 { animation: ki-grid-v1 1.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.b-intro[data-kscene="0"] .ki-gl-v2 { animation: ki-grid-v2 1.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.b-intro[data-kscene="0"] .ki-gl-h1 { animation: ki-grid-h1 1.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.b-intro[data-kscene="0"] .ki-gl-h2 { animation: ki-grid-h2 1.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 /* Tiny registration crosshairs pinned to the moving grid intersections */
 .ki-cross {
@@ -504,7 +514,7 @@ body[data-beat="0"][data-intro-bg="light"] .corner-btn {
   z-index: 4;
 }
 .b-intro[data-kscene="3"] .ki-portal {
-  animation: ki-iris-swell 0.76s cubic-bezier(0.6, 0, 0.25, 1) forwards;
+  animation: ki-iris-swell 1.35s cubic-bezier(0.6, 0, 0.25, 1) forwards;
 }
 
 .ki-scene {
@@ -516,12 +526,17 @@ body[data-beat="0"][data-intro-bg="light"] .corner-btn {
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
-  transition: opacity 0.26s ease;
+  transition: opacity 0.24s ease;
 }
 
 .ki-scene.is-on {
   opacity: 1;
   visibility: visible;
+}
+
+.ki-s4,
+.ki-s10 {
+  background: #050506;
 }
 
 /* Scene 0 (START): Highlighted "Hey" + Waving Hand */
@@ -686,10 +701,10 @@ body[data-beat="0"][data-intro-bg="light"] .corner-btn {
   transform: scaleY(0.06);
 }
 .ki-s4.is-on .ki-eye-lid {
-  animation: ki-eye-open 1.15s cubic-bezier(0.18, 0.95, 0.26, 1.04) forwards;
+  animation: ki-eye-open 1.7s cubic-bezier(0.18, 0.95, 0.26, 1.04) forwards;
 }
 .ki-s4.is-on .ki-eye-iris-group {
-  animation: ki-eye-glance 1.15s ease-in-out forwards;
+  animation: ki-eye-glance 1.7s ease-in-out forwards;
 }
 
 /* Scenes 5..8: White Canvas Creative Role Cycling */
@@ -823,9 +838,9 @@ body[data-beat="0"][data-intro-bg="light"] .corner-btn {
   to   { transform: scaleX(1); }
 }
 @keyframes ki-iris-swell {
-  0%, 60% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
-  64%     { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-  100%    { transform: translate(-50%, -50%) scale(110); opacity: 1; }
+  0%, 72% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  76%     { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100%    { transform: translate(-50%, -50%) scale(120); opacity: 1; }
 }
 @keyframes ki-pop-in {
   from { opacity: 0; transform: scale(0.92) translateY(8px); }
@@ -2411,6 +2426,48 @@ body[data-beat="0"][data-intro-bg="light"] .corner-btn {
    MOBILE / PHONE VIEW (390×844 — STRICT ZERO SCROLL)
    ========================================================================== */
 @media (max-width: 760px) {
+  /* Beat 0 Kinetic Intro — Phone Native Layout */
+  .b-intro[data-kscene="0"] .ki-grid { --gx1: 12%; --gx2: 88%; --gy1: 32%; --gy2: 68%; }
+  .b-intro[data-kscene="1"] .ki-grid,
+  .b-intro[data-kscene="2"] .ki-grid { --gx1: 8%; --gx2: 92%; --gy1: 14%; --gy2: 86%; }
+  .b-intro[data-kscene="5"] .ki-grid,
+  .b-intro[data-kscene="6"] .ki-grid,
+  .b-intro[data-kscene="7"] .ki-grid,
+  .b-intro[data-kscene="8"] .ki-grid { --gx1: 10%; --gx2: 90%; --gy1: 30%; --gy2: 70%; }
+  .b-intro[data-kscene="9"] .ki-grid { --gx1: 14%; --gx2: 86%; --gy1: 40%; --gy2: 60%; }
+
+  .ki-hey-wrap { gap: 10px; }
+  .ki-hey-word { font-size: clamp(3rem, 15vw, 4.4rem); }
+  .ki-hand { width: 42px; margin-top: -1.15em; }
+  .ki-sw { font-size: clamp(1.7rem, 7.6vw, 2.4rem); }
+  .ki-person-frame {
+    width: min(74vw, 250px);
+    max-height: 44dvh;
+  }
+  .ki-eye { width: min(82vw, 310px); }
+
+  .ki-role-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(1.9rem, 8.6vw, 2.7rem);
+    text-align: center;
+  }
+  .ki-role-slot {
+    min-width: auto;
+    justify-items: center;
+    text-align: center;
+  }
+  .ki-badge {
+    width: 24px;
+    top: -0.4em;
+    right: -0.55em;
+  }
+  .ki-name { font-size: clamp(1.25rem, 5.4vw, 1.65rem); }
+
+  .display-dark { font-size: clamp(2rem, 8.4vw, 3rem); }
+  .editorial-sub { font-size: 0.62rem; letter-spacing: 0.12em; }
+
   .proj-shell,
   .ga-shell {
     grid-template-columns: 1fr;
