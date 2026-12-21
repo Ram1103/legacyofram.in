@@ -35,8 +35,8 @@
 
 :root {
   --sans: "Uncut Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
-  --serif: "Instrument Serif", Georgia, serif;
-  --cursive: "Pinyon Script", "Instrument Serif", Georgia, serif;
+  --serif: "Playfair Display", "Instrument Serif", Georgia, serif;
+  --cursive: "Playfair Display", "Instrument Serif", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --bg: #050506;
@@ -300,28 +300,26 @@ body[data-beat="5"] .corner-right {
 .serif-silver,
 .cursive-silver {
   font-family: var(--cursive);
-  font-style: normal;
+  font-style: italic;
   font-weight: 400;
-  font-size: 1.24em;
-  line-height: 0.96;
-  letter-spacing: 0.01em;
-  background: var(--silver);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.08em;
+  font-size: 1.06em;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: #dce6f4;
+  text-shadow: 0 0 38px rgba(189, 220, 255, 0.24);
+  padding-right: 0.06em;
 }
 
 .serif-red,
 .cursive-red {
   font-family: var(--cursive);
-  font-style: normal;
-  font-weight: 400;
-  font-size: 1.24em;
-  line-height: 0.96;
-  letter-spacing: 0.01em;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.06em;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
   color: var(--crimson);
-  padding-right: 0.06em;
+  padding-right: 0.04em;
 }
 
 /* Butter.video-inspired Kinetic Word Stagger */
@@ -894,28 +892,61 @@ body[data-beat="0"][data-intro-bg="light"] .corner-btn {
 /* ==========================================================================
    BEATS 2, 3, 6 — CRISP EDITORIAL TYPOGRAPHIC BEATS
    ========================================================================== */
+.b-origin::before,
+.b-dw::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 56% 42% at 50% 48%, rgba(189, 220, 255, 0.09) 0%, rgba(189, 220, 255, 0.025) 45%, transparent 72%);
+}
+
 .editorial-center {
-  max-width: 780px;
+  max-width: 960px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .editorial-left-lg {
   text-align: left;
-  max-width: 720px;
+  max-width: 780px;
 }
 
 .display-dark {
   margin: 0;
-  font-size: clamp(2.15rem, 5.2vw, 4.4rem);
+  font-size: clamp(2.35rem, 6vw, 5.1rem);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: -0.035em;
   color: #ffffff;
 }
 
+.editorial-rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: clamp(22px, 3.6vh, 36px) auto clamp(16px, 2.4vh, 24px);
+  background: linear-gradient(90deg, transparent, rgba(189, 220, 255, 0.52), transparent);
+}
+
+.editorial-sub {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(0.66rem, 1vw, 0.76rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.48);
+  max-width: 48ch;
+  line-height: 1.6;
+}
+
 .display-light {
   margin: 0;
-  font-size: clamp(1.95rem, 4.4vw, 3.55rem);
+  font-size: clamp(2.1rem, 4.8vw, 3.85rem);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -942,12 +973,14 @@ body[data-beat="0"][data-intro-bg="light"] .corner-btn {
 .top-pic-card {
   margin: 0;
   width: min(440px, 100vw);
-  height: clamp(235px, 40dvh, 375px);
+  height: clamp(245px, 42dvh, 390px);
   border-radius: 0 0 32px 32px;
   overflow: hidden;
   background: #141518;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 0;
   flex-shrink: 0;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.78);
 }
 
 .top-pic-card img {
@@ -1178,11 +1211,12 @@ body[data-beat="0"][data-intro-bg="light"] .corner-btn {
 
 .glow-word {
   font-family: var(--cursive);
-  font-style: normal;
-  font-size: 1.48em;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.12em;
   color: #ffe8b6;
   text-shadow: 0 0 24px rgba(255, 224, 150, 0.45);
-  padding: 0 0.06em;
+  padding: 0 0.04em;
 }
 
 .lamp-meta {
@@ -1799,8 +1833,9 @@ body[data-beat="0"][data-intro-bg="light"] .corner-btn {
   border-bottom: 1.5px solid var(--crimson);
   padding: 0 4px 1px;
   font-family: var(--cursive);
-  font-style: normal;
-  font-size: 1.36em;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.08em;
   color: #121214;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
