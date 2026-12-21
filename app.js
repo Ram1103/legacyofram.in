@@ -232,6 +232,70 @@
   })();
 
   /* ------------------------------------------------------------------------
+     2B. BEAT 0 — KINETIC PERSONAL BRAND MOTION REEL SEQUENCER
+     ------------------------------------------------------------------------ */
+  const KineticIntro = (() => {
+    const beat0 = document.getElementById("beat-0");
+    if (!beat0) return { start() {}, stop() {} };
+    const scenes = Array.from(beat0.querySelectorAll(".ki-scene"));
+    const TIMELINE = [
+      { id: 0, bg: "light", ms: 1050 }, // Ramachandran A.
+      { id: 1, bg: "dark",  ms: 1050 }, // RAM
+      { id: 2, bg: "light", ms: 1200 }, // Grid + Hey + waving hand
+      { id: 3, bg: "light", ms: 620  }, // Silhouette + I'm Ram|
+      { id: 4, bg: "light", ms: 520  }, // Silhouette + a
+      { id: 5, bg: "light", ms: 620  }, // Silhouette + Your
+      { id: 6, bg: "dark",  ms: 1150 }, // Graphic Eye
+      { id: 7, bg: "light", ms: 900  }, // Creative Engineer
+      { id: 8, bg: "light", ms: 900  }, // Creative Designer
+      { id: 9, bg: "light", ms: 900  }, // Creative Organizer
+      { id: 10, bg: "light", ms: 1050 }, // Creative Partner
+    ];
+    let step = 0;
+    let timer = null;
+
+    function apply(idx) {
+      const s = TIMELINE[idx];
+      beat0.dataset.kscene = String(s.id);
+      beat0.dataset.kbg = s.bg;
+      document.body.dataset.introBg = s.bg;
+      if (metaTheme && current === 0) {
+        metaTheme.content = s.bg === "light" ? "#ffffff" : "#050506";
+      }
+      scenes.forEach((el) => {
+        const list = (el.dataset.ki || "").split(",").map(Number);
+        const on = list.includes(s.id);
+        el.classList.toggle("is-on", on);
+      });
+    }
+
+    function tick() {
+      apply(step);
+      const wait = TIMELINE[step].ms;
+      step = (step + 1) % TIMELINE.length;
+      timer = setTimeout(tick, wait);
+    }
+
+    return {
+      start() {
+        this.stop();
+        step = 0;
+        if (reduced) {
+          apply(0);
+          return;
+        }
+        tick();
+      },
+      stop() {
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+      },
+    };
+  })();
+
+  /* ------------------------------------------------------------------------
      3. CORE BEAT NAVIGATION
      ------------------------------------------------------------------------ */
   function announce(msg) {
@@ -264,6 +328,9 @@
       const h = active.querySelector("h1[tabindex='-1'], h2[tabindex='-1']");
       if (h) h.focus({ preventScroll: true });
     });
+
+    if (current === 0) KineticIntro.start();
+    else KineticIntro.stop();
 
     if (current !== 1) LightYear.calm();
     if (current === 9) requestAnimationFrame(() => Court.start());

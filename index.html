@@ -74,16 +74,149 @@
          ZERO-SCROLL STORY STAGE (100dvh × 100vw)
          ================================================================== -->
     <main class="story" id="story">
-      <!-- BEAT 0: Heat Bureau-inspired Intro Page -->
-      <section class="beat b-intro" id="beat-0" data-beat="0" data-world="dark" aria-labelledby="h-b0">
-        <div class="heat-aura" aria-hidden="true"></div>
-        <span class="intro-meta intro-meta--tl" aria-hidden="true">CHENNAI · 13.08°N</span>
-        <span class="intro-meta intro-meta--br" aria-hidden="true">EDITION · 2026</span>
-        <h1 id="h-b0" tabindex="-1" class="ram-lockup">
-          <span class="hi-italic">hi, i am</span>
-          <span class="ram-chrome">RAM</span>
-        </h1>
-        <span class="tap-cue">Tap anywhere to know about me</span>
+      <!-- BEAT 0: Kinetic Personal Brand Motion Reel Intro -->
+      <section
+        class="beat b-intro"
+        id="beat-0"
+        data-beat="0"
+        data-world="dark"
+        data-kbg="light"
+        data-kscene="0"
+        aria-labelledby="h-b0"
+      >
+        <h1 id="h-b0" tabindex="-1" class="sr-only">Ramachandran A., Creative Engineer, Designer, Organizer and Partner</h1>
+
+        <div class="ki-stage" id="ki-stage" aria-hidden="true">
+          <!-- Scene 0: Minimal White Name Lockup -->
+          <div class="ki-scene ki-s0" data-ki="0">
+            <p class="ki-name"><span class="ki-name-light">Ramachandran</span> <strong>A.</strong></p>
+          </div>
+
+          <!-- Scene 1: Hard Cut Black Wordmark -->
+          <div class="ki-scene ki-s1" data-ki="1">
+            <span class="ki-monogram">RAM</span>
+          </div>
+
+          <!-- Scene 2: Architectural Dashed Grid + Highlighted "Hey" + Waving Hand -->
+          <div class="ki-scene ki-s2" data-ki="2">
+            <div class="ki-grid" aria-hidden="true">
+              <span class="ki-gl ki-gl-v1"></span>
+              <span class="ki-gl ki-gl-v2"></span>
+              <span class="ki-gl ki-gl-h1"></span>
+              <span class="ki-gl ki-gl-h2"></span>
+            </div>
+            <div class="ki-hey-wrap">
+              <span class="ki-hey-micro">Ram</span>
+              <span class="ki-hey-word"><mark class="ki-hey-hl">He</mark>y</span>
+              <svg class="ki-hand" viewBox="0 0 64 64" width="54" height="54" fill="none">
+                <g class="ki-hand-g" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 33V16a3 3 0 0 1 6 0v13" fill="#b4b7be" />
+                  <path d="M28 29V12a3 3 0 0 1 6 0v17" fill="#c6c9cf" />
+                  <path d="M34 29V14a3 3 0 0 1 6 0v17" fill="#b4b7be" />
+                  <path d="M40 31V20a3 3 0 0 1 6 0v17c0 9-6.5 16-15 16-7.8 0-13.5-5.3-15.6-12.3l-3.4-9.8a3.1 3.1 0 0 1 5.7-2.4L22 35" fill="#9ea2aa" />
+                </g>
+                <path class="ki-hand-wave" d="M12 18c1.5-3.2 4-5.4 7-6.6M49 12c3.2 1.4 5.5 3.8 6.8 7" stroke="#18181b" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Scenes 3, 4, 5: High-Contrast Silhouette + Rapid Kinetic Words -->
+          <div class="ki-scene ki-s-sil" data-ki="3,4,5">
+            <div class="ki-sil-words">
+              <span class="ki-sw ki-sw-3">I’m Ram<i class="ki-caret"></i></span>
+              <span class="ki-sw ki-sw-4"><span class="ki-mini-tag">✦</span>a</span>
+              <span class="ki-sw ki-sw-5">Y<span class="ki-dot-o">o<i></i></span>ur</span>
+            </div>
+            <svg class="ki-silhouette" viewBox="0 0 360 220" preserveAspectRatio="xMidYMax meet">
+              <path
+                fill="#09090b"
+                d="M72 220c14-26 38-44 64-56 5-3 9-8 8-15-2-9-1-16-2-23-5-2-9-8-8-14 0-5 3-8 6-9-4-11-5-25 1-37 3-6 8-12 14-15 4-6 12-11 21-13 6-4 15-6 24-5 11 1 20 5 28 11 7 2 14 7 19 14 6 6 9 14 10 23 3 6 4 14 1 21-2 5-6 9-10 12-1 8-5 16-11 21-4 4-9 6-14 7-1 8 2 15 9 20 22 14 45 27 60 48H72z"
+              />
+            </svg>
+          </div>
+
+          <!-- Scene 6: Hard Cut Black Full-Screen Graphic Eye -->
+          <div class="ki-scene ki-s6" data-ki="6">
+            <svg class="ki-eye" viewBox="0 0 420 230" fill="none">
+              <defs>
+                <clipPath id="ki-eye-clip">
+                  <path d="M18 115C68 34 146 14 218 18c78 4 146 42 184 97-38 56-106 94-184 97-72 3-150-16-200-97z" />
+                </clipPath>
+              </defs>
+              <g class="ki-eye-lid">
+                <path
+                  d="M18 115C68 34 146 14 218 18c78 4 146 42 184 97-38 56-106 94-184 97-72 3-150-16-200-97z"
+                  fill="#f8f8f6"
+                />
+                <g clip-path="url(#ki-eye-clip)" class="ki-eye-iris-group">
+                  <circle cx="242" cy="116" r="76" fill="#c78d58" />
+                  <circle cx="242" cy="116" r="76" stroke="#8a5a30" stroke-width="5" opacity="0.45" />
+                  <g stroke="#784b26" stroke-width="1.4" opacity="0.32">
+                    <line x1="242" y1="42" x2="242" y2="190" />
+                    <line x1="168" y1="116" x2="316" y2="116" />
+                    <line x1="190" y1="64" x2="294" y2="168" />
+                    <line x1="294" y1="64" x2="190" y2="168" />
+                    <line x1="210" y1="48" x2="274" y2="184" />
+                    <line x1="274" y1="48" x2="210" y2="184" />
+                  </g>
+                  <ellipse cx="242" cy="116" rx="14" ry="62" fill="#09090b" class="ki-eye-pupil" />
+                  <circle cx="272" cy="74" r="19" fill="#ffffff" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Scenes 7, 8, 9, 10: White Canvas Creative Role Cycling + Floating Vector Badges -->
+          <div class="ki-scene ki-s-roles" data-ki="7,8,9,10">
+            <div class="ki-role-row">
+              <span class="ki-creative">
+                Creative
+                <svg class="ki-squiggle" viewBox="0 0 180 14" fill="none" preserveAspectRatio="none">
+                  <path
+                    d="M2 8c14-5 24 5 38 0s24-5 38 0 24 5 38 0 24-5 38 0 18 4 24-1"
+                    stroke="#141417"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+
+              <span class="ki-role-slot">
+                <span class="ki-role ki-r7">
+                  Engineer
+                  <svg class="ki-badge ki-b-code" viewBox="0 0 32 32" width="26" height="26" fill="none">
+                    <rect x="3" y="5" width="26" height="22" rx="6" fill="#ff5a26" />
+                    <path d="M12 12l-4 4 4 4M20 12l4 4-4 4M17 11l-2 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="ki-role ki-r8">
+                  Designer
+                  <svg class="ki-badge ki-b-clap" viewBox="0 0 32 32" width="26" height="26" fill="none">
+                    <rect x="4" y="12" width="24" height="15" rx="3" fill="#141417" />
+                    <path d="M4 12l24-4v5H4v-1z" fill="#141417" />
+                    <path d="M9 11l3-4M16 10l3-4M23 9l2-3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span class="ki-role ki-r9">
+                  Organizer
+                  <svg class="ki-badge ki-b-gdg" viewBox="0 0 32 32" width="26" height="26" fill="none">
+                    <path d="M6 16l8-8 4 4-4 4 4 4-4 4-8-8z" fill="#4285f4" />
+                    <path d="M26 16l-8-8-4 4 4 4-4 4 4 4 8-8z" fill="#34a853" />
+                  </svg>
+                </span>
+                <span class="ki-role ki-r10">
+                  Partner
+                  <svg class="ki-badge ki-b-spark" viewBox="0 0 32 32" width="26" height="26" fill="none">
+                    <circle cx="16" cy="16" r="12" fill="#e5392e" />
+                    <path d="M16 9l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#fff" />
+                  </svg>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <span class="tap-cue ki-tap-cue">Tap anywhere to enter</span>
       </section>
 
       <!-- BEAT 1: Light year effect (Hyperspace burst) -->
