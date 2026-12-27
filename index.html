@@ -32,7 +32,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,400;1,500;1,600&family=Syne:wght@800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=7" />
+    <link rel="stylesheet" href="./styles.css?v=13" />
   </head>
   <body data-beat="0">
     <!-- Hyperspace Light-Year Canvas (active on dark beats) -->
@@ -129,7 +129,7 @@
             </div>
             <div class="ki-person-frame">
               <img
-                src="./assets/ram_prof.jpg"
+                src="./assets/ram_prof.jpg?v=2"
                 alt=""
                 class="ki-person-img"
                 width="360"
@@ -262,37 +262,96 @@
         <span class="tap-cue">tap anywhere to continue</span>
       </section>
 
-      <!-- BEAT 4: about me + rounded top portrait card -->
-      <section class="beat b-about" id="beat-4" data-beat="4" data-world="dark" aria-labelledby="h-b4" hidden>
-        <div class="about-frame">
-          <figure class="top-pic-card">
-            <img
-              src="./assets/ram_prof.jpg"
-              alt="Ramachandran A."
-              width="480"
-              height="480"
-            />
-          </figure>
+      <!-- BEAT 4: Joyful Sunlit Coastal Studio Spread ("about me") -->
+      <section class="beat b-about" id="beat-4" data-beat="4" data-world="light" aria-labelledby="h-b4" hidden>
+        <div class="coast-glow" aria-hidden="true"></div>
+        <div class="coast-grid" aria-hidden="true">
+          <span class="cg-v1"></span>
+          <span class="cg-v2"></span>
+          <span class="cg-h1"></span>
+          <span class="cg-h2"></span>
+        </div>
+        <svg class="coast-waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            class="coast-wave-1"
+            d="M0 78 C240 42, 480 108, 720 74 C960 40, 1200 104, 1440 70 L1440 120 L0 120 Z"
+          />
+          <path
+            class="coast-wave-2"
+            d="M0 94 C300 66, 600 116, 900 84 C1140 60, 1320 102, 1440 86 L1440 120 L0 120 Z"
+          />
+        </svg>
 
-          <div class="about-body">
-            <span class="eyebrow">03 · ABOUT ME</span>
+        <div class="about-spread">
+          <div class="about-editorial">
+            <span class="eyebrow coast-eyebrow">03 · ABOUT ME · BAY OF BENGAL</span>
             <h2 id="h-b4" tabindex="-1" class="about-heading">
-              Ramachandran A. <em class="cursive-silver">in Chennai.</em>
+              <span class="coast-name-u">
+                Ramachandran A.
+                <svg class="coast-squiggle" viewBox="0 0 260 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    d="M2 8c18-6 32 6 50 0s32-6 50 0 32 6 50 0 32-6 50 0 32 6 56-1"
+                    stroke="#119da4"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <br />
+              <span class="coast-subline">
+                shaped by <span class="coast-hl"><i class="coast-hl-wipe"></i>salt air</span> &amp; <em class="coast-italic">late night code.</em>
+              </span>
             </h2>
             <p class="about-copy">
-              SDE at Gen Digital by day, loving strong coffee, books, exploring new places,
-              riding my bike, and falling deeper in love with designing and developing products.
+              SDE at Gen Digital by day, chasing sea breeze along ECR, strong filter coffee,
+              dog eared books, coastal bike rides, and the joy of designing and shipping
+              products people love.
             </p>
+
+            <div class="coast-meta" aria-hidden="true">
+              <div class="cm-cell">
+                <span class="cm-k">Coastline</span>
+                <span class="cm-v">Chennai · 13.08°N</span>
+              </div>
+              <div class="cm-cell">
+                <span class="cm-k">Daylight</span>
+                <span class="cm-v">SDE · Gen Digital</span>
+              </div>
+              <div class="cm-cell">
+                <span class="cm-k">Low Tide</span>
+                <span class="cm-v">Coffee · Books · Rides</span>
+              </div>
+            </div>
+
             <div class="about-tags" aria-hidden="true">
-              <span>Chennai</span>
-              <span>Coffee</span>
-              <span>Books</span>
-              <span>Bike Rides</span>
-              <span>Design &amp; Dev</span>
+              <span class="ct-aqua">Bay of Bengal</span>
+              <span class="ct-peach">Salt Air</span>
+              <span class="ct-sand">Filter Coffee</span>
+              <span class="ct-aqua">ECR Rides</span>
+              <span class="ct-ink">Design &amp; Dev</span>
             </div>
           </div>
+
+          <div class="coast-visual">
+            <figure class="coast-portrait">
+              <img
+                src="./assets/ram_prof.jpg?v=2"
+                alt="Ramachandran A."
+                width="480"
+                height="600"
+              />
+              <figcaption class="coast-stamp" aria-hidden="true">
+                <span class="coast-dot"></span>
+                CHENNAI COAST · SUNNY TIDE
+              </figcaption>
+            </figure>
+            <span class="coast-sticker cs-1" aria-hidden="true">🌊 ECR Breeze</span>
+            <span class="coast-sticker cs-2" aria-hidden="true">☕ Filter Coffee</span>
+            <span class="coast-sticker cs-3" aria-hidden="true">🏍️ Bike Rides</span>
+          </div>
         </div>
-        <span class="tap-cue">tap anywhere to continue</span>
+
+        <span class="tap-cue tap-cue--light">tap anywhere to continue</span>
       </section>
 
       <!-- BEAT 5: Community + Tactile Pull-Chain Lamp -->
@@ -343,37 +402,56 @@
         <span class="tap-cue tap-cue--light">tap anywhere to continue</span>
       </section>
 
-      <!-- BEAT 7: Stacked Wallet Mentor Cards + Full-Bleed Expand -->
+      <!-- BEAT 7: Interactive Mentor Bookshelf + Full-Bleed Expand -->
       <section class="beat b-mentors-stack" id="beat-7" data-beat="7" data-world="light" aria-labelledby="h-b7" hidden>
         <div class="mentors-wrap">
           <div class="mentors-header">
-            <span class="eyebrow eyebrow--light">05 · THE PEOPLE</span>
+            <span class="eyebrow eyebrow--light">05 · THE MENTOR SHELF</span>
             <h2 id="h-b7" tabindex="-1" class="light-heading">
-              Tap a card to <em class="serif-red">meet them.</em>
+              Pull a book to <em class="serif-red">meet them.</em>
             </h2>
           </div>
 
-          <div class="wallet-stack" id="wallet-stack" role="list" aria-label="Mentors">
-            <button type="button" class="w-card w-card--0" data-mentor="0">
-              <span class="wc-index">01 · KANA LABS</span>
-              <span class="wc-name">Karthik Subramanian</span>
-              <span class="wc-role">CEO &amp; Co Founder, Kana Labs</span>
-              <span class="wc-open" aria-hidden="true">open card ↗</span>
-            </button>
+          <div class="shelf-stage">
+            <div class="wallet-stack bookshelf-row" id="wallet-stack" role="list" aria-label="Mentors bookshelf">
+              <span class="shelf-prop sp-left-1" aria-hidden="true"></span>
+              <span class="shelf-prop sp-left-2" aria-hidden="true"></span>
 
-            <button type="button" class="w-card w-card--1" data-mentor="1">
-              <span class="wc-index">02 · BUILD2LEARN</span>
-              <span class="wc-name">Bhavani Ravi</span>
-              <span class="wc-role">Independent Contractor · Build2Learn</span>
-              <span class="wc-open" aria-hidden="true">open card ↗</span>
-            </button>
+              <button type="button" class="w-card w-card--0 book-spine" data-mentor="0" aria-label="Open book for Karthik Subramanian, CEO and Co Founder, Kana Labs">
+                <span class="bk-pages" aria-hidden="true"></span>
+                <span class="bk-band bk-band--top" aria-hidden="true"></span>
+                <span class="wc-index">01</span>
+                <span class="wc-name">Karthik Subramanian</span>
+                <span class="wc-role">Kana Labs</span>
+                <span class="bk-band bk-band--bot" aria-hidden="true"></span>
+                <span class="wc-open" aria-hidden="true">↗</span>
+              </button>
 
-            <button type="button" class="w-card w-card--2" data-mentor="2">
-              <span class="wc-index">03 · NEW WORLD FOUNDRY</span>
-              <span class="wc-name">Aneesha Reihana</span>
-              <span class="wc-role">Founder, New World Foundry &amp; 1 Asset Exchange</span>
-              <span class="wc-open" aria-hidden="true">open card ↗</span>
-            </button>
+              <button type="button" class="w-card w-card--1 book-spine" data-mentor="1" aria-label="Open book for Bhavani Ravi, Independent Contractor, Build2Learn">
+                <span class="bk-pages" aria-hidden="true"></span>
+                <span class="bk-band bk-band--top" aria-hidden="true"></span>
+                <span class="wc-index">02</span>
+                <span class="wc-name">Bhavani Ravi</span>
+                <span class="wc-role">Build2Learn</span>
+                <span class="bk-band bk-band--bot" aria-hidden="true"></span>
+                <span class="wc-open" aria-hidden="true">↗</span>
+              </button>
+
+              <button type="button" class="w-card w-card--2 book-spine" data-mentor="2" aria-label="Open book for Aneesha Reihana, Founder, New World Foundry">
+                <span class="bk-pages" aria-hidden="true"></span>
+                <span class="bk-band bk-band--top" aria-hidden="true"></span>
+                <span class="wc-index">03</span>
+                <span class="wc-name">Aneesha Reihana</span>
+                <span class="wc-role">New World Foundry</span>
+                <span class="bk-band bk-band--bot" aria-hidden="true"></span>
+                <span class="wc-open" aria-hidden="true">↗</span>
+              </button>
+
+              <span class="shelf-prop sp-right-1" aria-hidden="true"></span>
+            </div>
+            <div class="shelf-plank" aria-hidden="true">
+              <span class="shelf-edge"></span>
+            </div>
           </div>
 
           <button type="button" class="tap-cue tap-cue--light tap-cue-btn" id="mentors-next-btn">
@@ -750,6 +828,6 @@
       </div>
     </div>
 
-    <script src="./app.js?v=7" defer></script>
+    <script src="./app.js?v=13" defer></script>
   </body>
 </html>
